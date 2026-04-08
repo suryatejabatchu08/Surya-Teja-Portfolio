@@ -77,32 +77,32 @@ export const Contact = () => {
   ];
 
   return (
-    <section id="contact" ref={ref} className="py-20 px-4">
+    <section id="contact" ref={ref} className="py-16 sm:py-20 px-4 sm:px-6">
       <div className="container mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
             Get In <span className="text-gradient">Touch</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
             I'm always open to discussing new projects, opportunities, or collaborations
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12">
           {/* Contact Information */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-6"
+            className="space-y-5 sm:space-y-6"
           >
-            <div className="glass-card p-8 rounded-xl space-y-6">
-              <h3 className="text-2xl font-bold text-foreground mb-6">
+            <div className="glass-card p-6 sm:p-8 rounded-xl space-y-6">
+              <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-6">
                 Contact Information
               </h3>
               
@@ -114,14 +114,14 @@ export const Contact = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                     transition={{ delay: 0.3 + index * 0.1 }}
-                    className="flex items-start gap-4 p-4 rounded-lg glass-hover cursor-pointer"
+                    className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg glass-hover cursor-pointer"
                   >
-                    <div className={`p-3 rounded-full bg-accent/10 ${info.color}`}>
-                      <Icon className="w-5 h-5" />
+                    <div className={`p-2.5 sm:p-3 rounded-full bg-accent/10 ${info.color} flex-shrink-0`}>
+                      <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">{info.title}</p>
-                      <p className="text-base font-medium text-foreground mt-1">{info.value}</p>
+                    <div className="min-w-0">
+                      <p className="text-xs sm:text-sm text-muted-foreground">{info.title}</p>
+                      <p className="text-sm sm:text-base font-medium text-foreground mt-1 break-words">{info.value}</p>
                     </div>
                   </motion.div>
                 );
@@ -141,10 +141,10 @@ export const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ delay: 0.6 }}
-              className="glass-card p-6 rounded-xl"
+              className="glass-card p-5 sm:p-6 rounded-xl"
             >
-              <h3 className="text-xl font-bold text-foreground mb-4">Connect With Me</h3>
-              <div className="flex gap-4">
+              <h3 className="text-lg sm:text-xl font-bold text-foreground mb-4">Connect With Me</h3>
+              <div className="flex gap-3 sm:gap-4">
                 {socialLinks.map((social) => {
                   const Icon = social.icon;
                   return (
@@ -153,11 +153,11 @@ export const Contact = () => {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`p-4 rounded-full glass-card glass-hover text-foreground ${social.color} transition-colors`}
+                      className={`p-3 sm:p-4 rounded-full glass-card glass-hover text-foreground ${social.color} transition-colors`}
                       whileHover={{ scale: 1.1, rotate: 5 }}
                       whileTap={{ scale: 0.95 }}
                     >
-                      <Icon className="w-6 h-6" />
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </motion.a>
                   );
                 })}
@@ -172,13 +172,13 @@ export const Contact = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
           >
             <Card className="glass-card border-border">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-bold text-foreground mb-6">
+              <CardContent className="p-6 sm:p-8">
+                <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-6">
                   Send Me a Message
                 </h3>
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
                   <div>
-                    <label htmlFor="name" className="text-sm font-medium text-foreground mb-2 block">
+                    <label htmlFor="name" className="text-xs sm:text-sm font-medium text-foreground mb-2 block">
                       Your Name
                     </label>
                     <Input
@@ -193,7 +193,7 @@ export const Contact = () => {
                   </div>
                   
                   <div>
-                    <label htmlFor="email" className="text-sm font-medium text-foreground mb-2 block">
+                    <label htmlFor="email" className="text-xs sm:text-sm font-medium text-foreground mb-2 block">
                       Your Email
                     </label>
                     <Input
@@ -209,7 +209,7 @@ export const Contact = () => {
                   </div>
                   
                   <div>
-                    <label htmlFor="message" className="text-sm font-medium text-foreground mb-2 block">
+                    <label htmlFor="message" className="text-xs sm:text-sm font-medium text-foreground mb-2 block">
                       Your Message
                     </label>
                     <Textarea
@@ -243,10 +243,10 @@ export const Contact = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ delay: 0.8 }}
-          className="mt-20 text-center glass-card p-6 rounded-xl"
+          className="mt-16 sm:mt-20 text-center glass-card p-5 sm:p-6 rounded-xl"
         >
-          <p className="text-muted-foreground">
-            © {new Date().getFullYear()} Surya Teja Batchu. Built with React, Tailwind CSS, and Framer Motion.
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            © {new Date().getFullYear()} Surya Teja Batchu. All rights reserved.
           </p>
         </motion.div>
       </div>

@@ -41,23 +41,23 @@ export const Projects = () => {
   ];
 
   return (
-    <section id="projects" ref={ref} className="py-20 px-4">
+    <section id="projects" ref={ref} className="py-16 sm:py-20 px-4 sm:px-6">
       <div className="container mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
             Featured <span className="text-gradient">Projects</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
             A showcase of my technical skills and problem-solving abilities
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {projects.map((project, index) => (
             <motion.div
               key={project.title}
@@ -71,18 +71,18 @@ export const Projects = () => {
                 {/* Gradient background on hover */}
                 <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
                 
-                <CardHeader className="relative z-10">
+                <CardHeader className="relative z-10 p-5 sm:p-6">
                   <div className="flex items-start justify-between mb-3">
-                    <span className="text-4xl">{project.icon}</span>
-                    <Code2 className="w-5 h-5 text-accent" />
+                    <span className="text-3xl sm:text-4xl">{project.icon}</span>
+                    <Code2 className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
                   </div>
-                  <CardTitle className="text-xl font-bold text-foreground">
+                  <CardTitle className="text-lg sm:text-xl font-bold text-foreground">
                     {project.title}
                   </CardTitle>
                 </CardHeader>
                 
-                <CardContent className="relative z-10 flex-grow">
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                <CardContent className="relative z-10 flex-grow p-5 sm:p-6 pt-0">
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
                     {project.description}
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -98,25 +98,25 @@ export const Projects = () => {
                   </div>
                 </CardContent>
                 
-                <CardFooter className="relative z-10 flex gap-2 mt-auto">
+                <CardFooter className="relative z-10 flex gap-2 mt-auto p-5 sm:p-6 pt-0">
                   {project.demo && (
                     <Button
                       variant="default"
                       size="sm"
-                      className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90"
+                      className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 text-xs sm:text-sm"
                       onClick={() => window.open(project.demo, '_blank')}
                     >
-                      <ExternalLink className="w-4 h-4 mr-2" />
+                      <ExternalLink className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                       Live Demo
                     </Button>
                   )}
                   <Button
                     variant="outline"
                     size="sm"
-                    className={`${project.demo ? 'flex-1' : 'w-full'} glass-card border-border hover:border-accent/50`}
+                    className={`${project.demo ? 'flex-1' : 'w-full'} glass-card border-border hover:border-accent/50 text-xs sm:text-sm`}
                     onClick={() => window.open(project.github, '_blank')}
                   >
-                    <Github className="w-4 h-4 mr-2" />
+                    <Github className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
                     Code
                   </Button>
                 </CardFooter>
@@ -129,15 +129,15 @@ export const Projects = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ delay: 0.6 }}
-          className="mt-12 text-center"
+          className="mt-10 sm:mt-12 text-center"
         >
           <Button
             variant="outline"
             size="lg"
-            className="glass-card glass-hover border-accent/30"
+            className="glass-card glass-hover border-accent/30 w-full sm:w-auto"
             onClick={() => window.open('https://github.com/suryatejabatchu08', '_blank')}
           >
-            <Github className="w-5 h-5 mr-2" />
+            <Github className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
             View More on GitHub
           </Button>
         </motion.div>
