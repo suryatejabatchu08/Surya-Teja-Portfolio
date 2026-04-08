@@ -1,0 +1,15 @@
+/* Additional styles if needed */
+.App {
+  position: relative;
+}
+
+/* Prevent layout shifts during animations */
+* {
+  box-sizing: border-box;
+}
+
+/* Ensure smooth transitions */
+section {
+  position: relative;
+  z-index: 1;
+}
