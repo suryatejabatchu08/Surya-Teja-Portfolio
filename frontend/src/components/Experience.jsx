@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { Briefcase, Calendar } from 'lucide-react';
-import { Card, CardContent } from './ui/card';
 
 export const Experience = () => {
   const ref = React.useRef(null);
@@ -15,10 +14,10 @@ export const Experience = () => {
       type: 'Remote',
       period: 'May 2025 - Aug 2025',
       description: [
-        'Constructed efficient functions to integrate LLM APIs, reducing latency by 25% and improving throughput',
-        'Built AI agents using CrewAI for real-time responses, achieving 95% query resolution within seconds'
+        'Built efficient LLM API integrations, reducing latency by 25%',
+        'Created AI agents with CrewAI achieving 95% query resolution'
       ],
-      color: 'border-accent/30'
+      color: 'bg-primary'
     },
     {
       company: 'Infosys Springboard',
@@ -26,85 +25,66 @@ export const Experience = () => {
       type: 'Remote',
       period: 'May 2024 - July 2024',
       description: [
-        'Led a team of 5 interns to build a handwritten digit recognition system using LeNet5 in PyTorch',
-        'Deployed the system using Flask, Docker, and Microsoft Azure for scalable cloud execution'
+        'Led team of 5 to build handwritten digit recognition with LeNet5',
+        'Deployed system using Flask, Docker, and Azure for scalable execution'
       ],
-      color: 'border-primary/30'
+      color: 'bg-secondary'
     }
   ];
 
   return (
-    <section id="experience" ref={ref} className="py-16 sm:py-20 px-4 sm:px-6">
+    <section id="experience" ref={ref} className="py-16 sm:py-20 px-4 sm:px-6 bg-muted">
       <div className="container mx-auto max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Work <span className="text-gradient">Experience</span>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground mb-4">
+            Work <span className="text-brutal-secondary">Experience</span>
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
-            Professional journey and key contributions
-          </p>
+          <div className="w-32 h-2 bg-secondary mx-auto border-2 border-black" />
         </motion.div>
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-4 sm:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-accent via-primary to-transparent hidden sm:block" />
+        <div className="space-y-8">
+          {experiences.map((exp, index) => (
+            <motion.div
+              key={exp.company}
+              initial={{ opacity: 0, x: -50 }}
+              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
+              transition={{ delay: index * 0.2, duration: 0.5 }}
+            >
+              <div className={`brutal-card ${exp.color} p-6 sm:p-8`}>
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4 mb-4">
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-black text-black flex items-center gap-2">
+                      <Briefcase className="w-6 h-6 flex-shrink-0" />
+                      <span>{exp.role}</span>
+                    </h3>
+                    <p className="text-lg sm:text-xl font-bold text-black/80 mt-1">{exp.company}</p>
+                  </div>
+                  <div className="flex items-center gap-2 px-3 py-2 bg-black text-white font-bold text-sm">
+                    <Calendar className="w-4 h-4" />
+                    <span>{exp.period}</span>
+                  </div>
+                </div>
 
-          <div className="space-y-6 sm:space-y-8">
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={exp.company}
-                initial={{ opacity: 0, x: -50 }}
-                animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-                transition={{ delay: index * 0.2, duration: 0.5 }}
-                className="relative"
-              >
-                {/* Timeline dot */}
-                <div className="absolute left-2.5 sm:left-6 top-6 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-accent border-4 border-background z-10 hidden sm:block" />
+                <span className="inline-block px-3 py-1 bg-white border-2 border-black text-xs font-bold mb-4">
+                  {exp.type}
+                </span>
 
-                <Card className={`glass-card glass-hover border ${exp.color} sm:ml-16 md:ml-20`}>
-                  <CardContent className="p-5 sm:p-6 space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
-                      <div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
-                          <Briefcase className="w-5 h-5 sm:w-6 sm:h-6 text-accent flex-shrink-0" />
-                          <span className="break-words">{exp.role}</span>
-                        </h3>
-                        <p className="text-base sm:text-lg text-accent mt-1">{exp.company}</p>
-                      </div>
-                      <div className="flex items-center gap-2 px-3 py-1 rounded-full glass text-xs sm:text-sm flex-shrink-0">
-                        <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="whitespace-nowrap">{exp.period}</span>
-                      </div>
-                    </div>
-
-                    <div className="inline-block px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-medium">
-                      {exp.type}
-                    </div>
-
-                    <ul className="space-y-3">
-                      {exp.description.map((item, i) => (
-                        <motion.li
-                          key={i}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                          transition={{ delay: index * 0.2 + i * 0.1 }}
-                          className="flex items-start gap-3 text-muted-foreground"
-                        >
-                          <span className="mt-2 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                          <span className="text-sm leading-relaxed">{item}</span>
-                        </motion.li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
+                <ul className="space-y-3">
+                  {exp.description.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-black">
+                      <span className="mt-2 w-2 h-2 bg-black flex-shrink-0" />
+                      <span className="text-sm sm:text-base font-semibold">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

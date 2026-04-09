@@ -11,27 +11,27 @@ export const Skills = () => {
     {
       title: 'Languages',
       skills: ['C++', 'Java', 'Python', 'JavaScript', 'PHP', 'C'],
-      color: 'bg-accent/20 text-accent border-accent/30'
+      color: 'bg-primary'
     },
     {
       title: 'Frameworks & Tools',
-      skills: ['React', 'FastAPI', 'Git', 'GitHub', 'Linux', 'Shell Scripting', 'Figma'],
-      color: 'bg-primary/20 text-primary border-primary/30'
+      skills: ['React', 'FastAPI', 'Git', 'GitHub', 'Linux', 'Shell', 'Figma'],
+      color: 'bg-accent'
     },
     {
       title: 'Databases & Cloud',
       skills: ['MySQL', 'PostgreSQL', 'Supabase', 'GCP', 'Vercel'],
-      color: 'bg-secondary/20 text-secondary border-secondary/30'
+      color: 'bg-secondary'
     },
     {
       title: 'AI/ML',
       skills: ['Machine Learning', 'NLP', 'Hugging Face', 'LangChain', 'FAISS', 'ChromaDB', 'CrewAI'],
-      color: 'bg-accent/20 text-accent border-accent/30'
+      color: 'bg-orange-500'
     },
     {
       title: 'Core CS',
-      skills: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks'],
-      color: 'bg-primary/20 text-primary border-primary/30'
+      skills: ['DSA', 'OOP', 'DBMS', 'OS', 'Networks'],
+      color: 'bg-pink-500'
     }
   ];
 
@@ -41,79 +41,56 @@ export const Skills = () => {
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Skills & <span className="text-gradient">Expertise</span>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground mb-4">
+            Skills & <span className="text-brutal-primary">Expertise</span>
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
-            Technologies and tools I work with to build innovative solutions
-          </p>
+          <div className="w-32 h-2 bg-accent mx-auto border-2 border-black" />
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {skillCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ delay: categoryIndex * 0.1, duration: 0.5 }}
-              className="glass-card p-5 sm:p-6 rounded-xl space-y-4 hover:scale-105 transition-transform duration-300"
+              className={`brutal-card ${category.color} p-5 sm:p-6 hover:translate-x-[-4px] hover:translate-y-[-4px] transition-transform`}
             >
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-4">
+              <h3 className="text-lg sm:text-xl font-black text-black mb-4">
                 {category.title}
               </h3>
               <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, skillIndex) => (
-                  <motion.div
+                {category.skills.map((skill) => (
+                  <span
                     key={skill}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                    transition={{ delay: categoryIndex * 0.1 + skillIndex * 0.05, duration: 0.3 }}
-                    whileHover={{ scale: 1.1 }}
+                    className="px-3 py-1 bg-white border-2 border-black text-xs font-bold text-black shadow-[2px_2px_0px_0px_#000000]"
                   >
-                    <Badge 
-                      variant="outline" 
-                      className={`${category.color} px-2.5 sm:px-3 py-1 text-xs font-medium border transition-all duration-200 hover:shadow-lg`}
-                    >
-                      {skill}
-                    </Badge>
-                  </motion.div>
+                    {skill}
+                  </span>
                 ))}
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Coding Profiles */}
+        {/* Coding illustration */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ delay: 0.6, duration: 0.5 }}
-          className="mt-10 sm:mt-12 glass-card p-6 sm:p-8 rounded-xl"
+          transition={{ delay: 0.6 }}
+          className="mt-12 brutal-card bg-white p-8 text-center"
         >
-          <h3 className="text-xl sm:text-2xl font-semibold text-foreground mb-6 text-center">
-            🏆 Coding Profiles
+          <h3 className="text-2xl font-black text-foreground mb-6">
+            🏆 200+ Problems Solved Across Platforms
           </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            {[
-              { name: 'LeetCode', icon: '💻' },
-              { name: 'CodeChef', icon: '🍳' },
-              { name: 'HackerRank', icon: '🎯' },
-              { name: 'Code360', icon: '⭐' }
-            ].map((profile, index) => (
-              <motion.div
-                key={profile.name}
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="glass-card p-4 rounded-lg text-center hover:border-accent/50 transition-all duration-300 cursor-pointer"
-              >
-                <span className="text-2xl sm:text-3xl mb-2 block">{profile.icon}</span>
-                <p className="text-xs sm:text-sm font-medium text-foreground">{profile.name}</p>
-                <p className="text-xs text-muted-foreground mt-1">Active Profile</p>
-              </motion.div>
-            ))}
-          </div>
+          <img 
+            src="https://static.prod-images.emergentagent.com/jobs/0499a619-ccd5-4248-a49d-04094e457b94/images/ecfea5e45350864df2e63b3173a10a058ba210c32bc1501414b0a29d78491de7.png"
+            alt="Coding illustration"
+            className="w-full max-w-md mx-auto"
+          />
         </motion.div>
       </div>
     </section>

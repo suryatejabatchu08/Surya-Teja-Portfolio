@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
-import { Trophy, Award, Medal, Users } from 'lucide-react';
-import { Card, CardContent } from './ui/card';
+import { Trophy, Medal, Award, Users } from 'lucide-react';
 
 export const Achievements = () => {
   const ref = React.useRef(null);
@@ -12,12 +11,10 @@ export const Achievements = () => {
     {
       icon: Trophy,
       title: '1st Place',
-      event: 'Code for Connection Hackathon',
+      event: 'Code for Connection',
       details: '220+ teams',
       organizer: 'Coding Club SRM AP',
-      color: 'text-accent',
-      bgColor: 'bg-accent/10',
-      borderColor: 'border-accent/30'
+      color: 'bg-primary'
     },
     {
       icon: Medal,
@@ -25,71 +22,78 @@ export const Achievements = () => {
       event: 'Hackverse Hackathon',
       details: '120+ teams',
       organizer: 'JNTU Kakinada',
-      color: 'text-primary',
-      bgColor: 'bg-primary/10',
-      borderColor: 'border-primary/30'
+      color: 'bg-accent'
     },
     {
       icon: Award,
       title: 'Finalist',
-      event: 'Odoo x SNS Coimbatore Hackathon',
+      event: 'Odoo x SNS Hackathon',
       details: "'26 Edition",
       organizer: 'SNS Coimbatore',
-      color: 'text-secondary',
-      bgColor: 'bg-secondary/10',
-      borderColor: 'border-secondary/30'
+      color: 'bg-secondary'
     }
   ];
 
   return (
-    <section id="achievements" ref={ref} className="py-16 sm:py-20 px-4 sm:px-6">
+    <section id="achievements" ref={ref} className="py-16 sm:py-20 px-4 sm:px-6 bg-muted">
       <div className="container mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Achievements & <span className="text-gradient">Recognition</span>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground mb-4">
+            Achievements & <span className="text-brutal-accent">Wins</span>
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
-            Highlights from competitive programming and hackathons
-          </p>
+          <div className="w-32 h-2 bg-accent mx-auto border-2 border-black" />
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-12">
+        {/* Achievement illustration */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+          transition={{ duration: 0.5 }}
+          className="mb-12 text-center"
+        >
+          <div className="brutal-card bg-white p-8 max-w-md mx-auto">
+            <img 
+              src="https://static.prod-images.emergentagent.com/jobs/0499a619-ccd5-4248-a49d-04094e457b94/images/8aba80e11551bf360974b5a8d175191cf881f0ade7b660eb4ad416f0445facd9.png"
+              alt="Achievements illustration"
+              className="w-full h-auto"
+            />
+          </div>
+        </motion.div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
           {achievements.map((achievement, index) => {
             const Icon = achievement.icon;
             return (
               <motion.div
                 key={achievement.event}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ delay: index * 0.15, duration: 0.5 }}
-                whileHover={{ scale: 1.05, rotate: 1 }}
               >
-                <Card className={`glass-card glass-hover border ${achievement.borderColor} h-full`}>
-                  <CardContent className="p-5 sm:p-6 text-center space-y-4">
-                    <div className={`inline-flex p-3 sm:p-4 rounded-2xl ${achievement.bgColor}`}>
-                      <Icon className={`w-8 h-8 sm:w-10 sm:h-10 ${achievement.color}`} />
-                    </div>
-                    <div>
-                      <h3 className={`text-xl sm:text-2xl font-bold ${achievement.color} mb-2`}>
-                        {achievement.title}
-                      </h3>
-                      <p className="text-sm sm:text-base font-semibold text-foreground mb-1">
-                        {achievement.event}
-                      </p>
-                      <p className="text-xs sm:text-sm text-muted-foreground">
-                        {achievement.details}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-2">
-                        {achievement.organizer}
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
+                <div className={`brutal-card ${achievement.color} p-6 text-center h-full hover:translate-x-[-4px] hover:translate-y-[-4px] transition-transform`}>
+                  <div className="inline-flex p-4 bg-black mb-4">
+                    <Icon className="w-10 h-10 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-3xl font-black text-black mb-2">
+                      {achievement.title}
+                    </h3>
+                    <p className="text-base font-bold text-black mb-1">
+                      {achievement.event}
+                    </p>
+                    <p className="text-sm font-semibold text-black/80">
+                      {achievement.details}
+                    </p>
+                    <p className="text-xs font-semibold text-black/70 mt-2">
+                      {achievement.organizer}
+                    </p>
+                  </div>
+                </div>
               </motion.div>
             );
           })}
@@ -100,24 +104,24 @@ export const Achievements = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ delay: 0.5 }}
-          className="glass-card p-6 sm:p-8 rounded-2xl"
+          className="brutal-card bg-white p-8"
         >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             <div>
-              <div className="text-3xl sm:text-4xl font-bold text-gradient mb-2">3+</div>
-              <div className="text-xs sm:text-sm text-muted-foreground">Hackathons Won</div>
+              <div className="text-4xl sm:text-5xl font-black text-brutal-primary mb-2">3+</div>
+              <div className="text-sm font-bold">Hackathons Won</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-bold text-gradient mb-2">200+</div>
-              <div className="text-xs sm:text-sm text-muted-foreground">Problems Solved</div>
+              <div className="text-4xl sm:text-5xl font-black text-brutal-accent mb-2">200+</div>
+              <div className="text-sm font-bold">Problems Solved</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-bold text-gradient mb-2">2</div>
-              <div className="text-xs sm:text-sm text-muted-foreground">Certifications</div>
+              <div className="text-4xl sm:text-5xl font-black text-brutal-secondary mb-2">2</div>
+              <div className="text-sm font-bold">Certifications</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-bold text-gradient mb-2">9.49</div>
-              <div className="text-xs sm:text-sm text-muted-foreground">Academic GPA</div>
+              <div className="text-4xl sm:text-5xl font-black text-brutal-primary mb-2">9.49</div>
+              <div className="text-sm font-bold">Academic GPA</div>
             </div>
           </div>
         </motion.div>
@@ -127,15 +131,15 @@ export const Achievements = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ delay: 0.6 }}
-          className="mt-6 sm:mt-8 glass-card p-5 sm:p-6 rounded-xl"
+          className="mt-8 brutal-card bg-accent p-6"
         >
           <div className="flex items-center gap-4">
-            <div className="p-3 rounded-full bg-accent/10 flex-shrink-0">
-              <Users className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
+            <div className="p-3 bg-black">
+              <Users className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-semibold text-foreground">Team Leadership</h3>
-              <p className="text-xs sm:text-sm text-muted-foreground">
+              <h3 className="text-lg font-black text-black">Team Leadership</h3>
+              <p className="text-sm font-semibold text-black/80">
                 Led a team of 5 interns at Infosys to build and deploy AI solutions
               </p>
             </div>

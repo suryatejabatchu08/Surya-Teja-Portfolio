@@ -12,69 +12,69 @@ export const Hero = () => {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center pt-20 pb-16 px-4 sm:px-6">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6">
       <div className="container mx-auto max-w-7xl">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="space-y-6 sm:space-y-8"
+            transition={{ duration: 0.5 }}
+            className="space-y-6 sm:space-y-8 z-10"
           >
             <div className="space-y-4">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
+                transition={{ delay: 0.1 }}
                 className="inline-block"
               >
-                <span className="px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium glass-card text-accent">
+                <span className="px-4 py-2 bg-accent border-4 border-black text-black font-bold text-sm sm:text-base shadow-[4px_4px_0px_0px_#000000]">
                   👋 Hello, I'm
                 </span>
               </motion.div>
               
               <motion.h1
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight"
+                className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-tight"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
+                transition={{ delay: 0.2 }}
               >
                 <span className="text-foreground">Surya Teja</span>
                 <br />
-                <span className="text-gradient">Batchu</span>
+                <span className="text-brutal-primary">Batchu</span>
               </motion.h1>
               
               <motion.p
-                className="text-lg sm:text-xl md:text-2xl text-muted-foreground font-medium"
+                className="text-xl sm:text-2xl md:text-3xl font-bold"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
+                transition={{ delay: 0.3 }}
               >
                 Data Scientist & AI Engineer
               </motion.p>
               
               <motion.p
-                className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed"
+                className="text-base sm:text-lg md:text-xl text-foreground/80 max-w-xl leading-relaxed font-semibold"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
+                transition={{ delay: 0.4 }}
               >
                 Computer Science student at SRM University AP, passionate about building intelligent systems 
-                and solving complex problems with AI/ML. Specialized in NLP, LangChain, and scalable backend architectures.
+                and solving complex problems with AI/ML.
               </motion.p>
             </div>
 
             {/* CTA Buttons */}
             <motion.div
-              className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"
+              className="flex flex-col sm:flex-row flex-wrap gap-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
+              transition={{ delay: 0.5 }}
             >
               <Button
                 size="lg"
-                className="bg-accent text-accent-foreground hover:bg-accent/90 glow w-full sm:w-auto"
+                className="bg-primary text-black hover:bg-primary border-4 border-black font-bold shadow-[6px_6px_0px_0px_#000000] hover:shadow-[8px_8px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all w-full sm:w-auto"
                 onClick={() => handleScroll('#projects')}
               >
                 View My Work
@@ -82,7 +82,7 @@ export const Hero = () => {
               <Button
                 size="lg"
                 variant="outline"
-                className="glass-card glass-hover border-border w-full sm:w-auto"
+                className="bg-white border-4 border-black font-bold shadow-[6px_6px_0px_0px_#000000] hover:shadow-[8px_8px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all w-full sm:w-auto"
                 onClick={() => handleScroll('#contact')}
               >
                 Get in Touch
@@ -91,84 +91,65 @@ export const Hero = () => {
 
             {/* Social Links */}
             <motion.div
-              className="flex items-center gap-3 sm:gap-4"
+              className="flex items-center gap-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
+              transition={{ delay: 0.6 }}
             >
               <a
                 href="https://github.com/suryatejabatchu08"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 sm:p-3 rounded-full glass-card glass-hover text-foreground hover:text-accent transition-colors"
+                className="p-3 bg-white border-4 border-black shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all"
               >
-                <Github size={20} className="sm:w-6 sm:h-6" />
+                <Github size={24} />
               </a>
               <a
                 href="https://linkedin.com/in/surya-teja-batchu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 sm:p-3 rounded-full glass-card glass-hover text-foreground hover:text-accent transition-colors"
+                className="p-3 bg-white border-4 border-black shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all"
               >
-                <Linkedin size={20} className="sm:w-6 sm:h-6" />
+                <Linkedin size={24} />
               </a>
               <a
                 href="mailto:suryateja566023145@gmail.com"
-                className="p-2.5 sm:p-3 rounded-full glass-card glass-hover text-foreground hover:text-accent transition-colors"
+                className="p-3 bg-white border-4 border-black shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all"
               >
-                <Mail size={20} className="sm:w-6 sm:h-6" />
+                <Mail size={24} />
               </a>
             </motion.div>
           </motion.div>
 
-          {/* Right Content - Glassmorphic Card */}
+          {/* Right Content - Illustration */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
             className="relative mt-8 lg:mt-0"
           >
-            <div className="glass-card p-6 sm:p-8 rounded-2xl relative overflow-hidden">
-              {/* Animated glow effect */}
-              <motion.div
-                className="absolute inset-0 opacity-20"
-                animate={{
-                  background: [
-                    'radial-gradient(circle at 0% 0%, hsl(199 89% 48% / 0.3), transparent 50%)',
-                    'radial-gradient(circle at 100% 100%, hsl(271 81% 56% / 0.3), transparent 50%)',
-                    'radial-gradient(circle at 0% 0%, hsl(199 89% 48% / 0.3), transparent 50%)'
-                  ]
-                }}
-                transition={{ duration: 5, repeat: Infinity }}
-              />
+            <div className="relative">
+              {/* Main illustration */}
+              <div className="brutal-card p-6 sm:p-8 bg-white">
+                <img 
+                  src="https://static.prod-images.emergentagent.com/jobs/0499a619-ccd5-4248-a49d-04094e457b94/images/9d3443a3b9d6a9602ce3f7e24cff2414d597d14ee0e21afcd75e3e76e8ef0aac.png"
+                  alt="Developer illustration"
+                  className="w-full h-auto"
+                />
+              </div>
               
-              <div className="relative space-y-5 sm:space-y-6">
+              {/* Stats card overlay */}
+              <div className="absolute -bottom-6 -right-6 bg-secondary border-4 border-black p-4 sm:p-6 shadow-[8px_8px_0px_0px_#000000] max-w-[280px]">
                 <div className="space-y-2">
-                  <h3 className="text-xs sm:text-sm font-medium text-muted-foreground">Currently</h3>
-                  <p className="text-base sm:text-lg font-semibold text-foreground">🎓 B.Tech CSE Student</p>
-                  <p className="text-sm sm:text-base text-muted-foreground">SRM University AP • GPA: 9.49/10</p>
-                </div>
-                
-                <div className="h-px bg-border" />
-                
-                <div className="space-y-2">
-                  <h3 className="text-xs sm:text-sm font-medium text-muted-foreground">Recent Achievement</h3>
-                  <p className="text-base sm:text-lg font-semibold text-foreground">🏆 1st Place Winner</p>
-                  <p className="text-sm sm:text-base text-muted-foreground">Code for Connection Hackathon (220+ teams)</p>
-                </div>
-                
-                <div className="h-px bg-border" />
-                
-                <div className="space-y-2">
-                  <h3 className="text-xs sm:text-sm font-medium text-muted-foreground">Coding Stats</h3>
-                  <div className="flex items-center gap-4 sm:gap-6">
-                    <div>
-                      <p className="text-xl sm:text-2xl font-bold text-gradient">200+</p>
-                      <p className="text-xs sm:text-sm text-muted-foreground">Problems Solved</p>
+                  <h3 className="text-sm font-bold text-white">Quick Stats</h3>
+                  <div className="flex gap-4">
+                    <div className="text-center">
+                      <p className="text-2xl sm:text-3xl font-black text-primary">200+</p>
+                      <p className="text-xs text-white font-bold">Problems</p>
                     </div>
-                    <div>
-                      <p className="text-xl sm:text-2xl font-bold text-gradient-gold">3+</p>
-                      <p className="text-xs sm:text-sm text-muted-foreground">Hackathons Won</p>
+                    <div className="text-center">
+                      <p className="text-2xl sm:text-3xl font-black text-accent">3+</p>
+                      <p className="text-xs text-white font-bold">Wins</p>
                     </div>
                   </div>
                 </div>
@@ -186,10 +167,10 @@ export const Hero = () => {
       >
         <button
           onClick={() => handleScroll('#about')}
-          className="p-2 rounded-full glass-card text-accent hover:text-accent/80 transition-colors"
+          className="p-3 bg-accent border-4 border-black shadow-[4px_4px_0px_0px_#000000]"
           aria-label="Scroll down"
         >
-          <ArrowDown size={24} />
+          <ArrowDown size={24} className="text-black" />
         </button>
       </motion.div>
     </section>

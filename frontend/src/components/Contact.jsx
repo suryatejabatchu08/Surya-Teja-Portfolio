@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { Mail, Phone, MapPin, Github, Linkedin, Send } from 'lucide-react';
-import { Card, CardContent } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
@@ -19,7 +18,6 @@ export const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Mock form submission
     toast.success('Message sent! I\'ll get back to you soon.');
     setFormData({ name: '', email: '', message: '' });
   };
@@ -37,21 +35,21 @@ export const Contact = () => {
       title: 'Email',
       value: 'suryateja566023145@gmail.com',
       link: 'mailto:suryateja566023145@gmail.com',
-      color: 'text-accent'
+      color: 'bg-primary'
     },
     {
       icon: Phone,
       title: 'Phone',
       value: '+91 7842344233',
       link: 'tel:+917842344233',
-      color: 'text-primary'
+      color: 'bg-accent'
     },
     {
       icon: MapPin,
       title: 'Location',
-      value: 'Bhadrachalam, Telangana, India',
+      value: 'Bhadrachalam, Telangana',
       link: null,
-      color: 'text-secondary'
+      color: 'bg-secondary'
     }
   ];
 
@@ -59,20 +57,17 @@ export const Contact = () => {
     {
       icon: Github,
       name: 'GitHub',
-      url: 'https://github.com/suryatejabatchu08',
-      color: 'hover:text-accent'
+      url: 'https://github.com/suryatejabatchu08'
     },
     {
       icon: Linkedin,
       name: 'LinkedIn',
-      url: 'https://linkedin.com/in/surya-teja-batchu',
-      color: 'hover:text-primary'
+      url: 'https://linkedin.com/in/surya-teja-batchu'
     },
     {
       icon: Mail,
       name: 'Email',
-      url: 'mailto:suryateja566023145@gmail.com',
-      color: 'hover:text-secondary'
+      url: 'mailto:suryateja566023145@gmail.com'
     }
   ];
 
@@ -82,159 +77,154 @@ export const Contact = () => {
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Get In <span className="text-gradient">Touch</span>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground mb-4">
+            Get In <span className="text-brutal-secondary">Touch</span>
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
-            I'm always open to discussing new projects, opportunities, or collaborations
-          </p>
+          <div className="w-32 h-2 bg-secondary mx-auto border-2 border-black" />
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12">
-          {/* Contact Information */}
+        {/* Contact illustration */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+          transition={{ duration: 0.5 }}
+          className="mb-12 text-center"
+        >
+          <div className="brutal-card bg-white p-8 max-w-sm mx-auto">
+            <img 
+              src="https://static.prod-images.emergentagent.com/jobs/0499a619-ccd5-4248-a49d-04094e457b94/images/e5034232c021c0762854256fedf6f31aea73307e93b95291b55bb1e1577d694a.png"
+              alt="Contact illustration"
+              className="w-full h-auto"
+            />
+          </div>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+          {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-5 sm:space-y-6"
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="space-y-6"
           >
-            <div className="glass-card p-6 sm:p-8 rounded-xl space-y-6">
-              <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-6">
-                Contact Information
-              </h3>
-              
-              {contactInfo.map((info, index) => {
-                const Icon = info.icon;
-                const content = (
-                  <motion.div
-                    key={info.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                    transition={{ delay: 0.3 + index * 0.1 }}
-                    className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg glass-hover cursor-pointer"
-                  >
-                    <div className={`p-2.5 sm:p-3 rounded-full bg-accent/10 ${info.color} flex-shrink-0`}>
-                      <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+            {contactInfo.map((info, index) => {
+              const Icon = info.icon;
+              const content = (
+                <div className={`brutal-card ${info.color} p-6 hover:translate-x-[-4px] hover:translate-y-[-4px] transition-transform cursor-pointer`}>
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 bg-black">
+                      <Icon className="w-6 h-6 text-white" />
                     </div>
-                    <div className="min-w-0">
-                      <p className="text-xs sm:text-sm text-muted-foreground">{info.title}</p>
-                      <p className="text-sm sm:text-base font-medium text-foreground mt-1 break-words">{info.value}</p>
+                    <div>
+                      <p className="text-sm font-bold text-black/80">{info.title}</p>
+                      <p className="text-base font-black text-black break-words">{info.value}</p>
                     </div>
-                  </motion.div>
-                );
+                  </div>
+                </div>
+              );
 
-                return info.link ? (
-                  <a key={info.title} href={info.link} target="_blank" rel="noopener noreferrer">
-                    {content}
-                  </a>
-                ) : (
-                  content
-                );
-              })}
-            </div>
+              return info.link ? (
+                <a key={info.title} href={info.link} target="_blank" rel="noopener noreferrer">
+                  {content}
+                </a>
+              ) : (
+                <div key={info.title}>{content}</div>
+              );
+            })}
 
             {/* Social Links */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ delay: 0.6 }}
-              className="glass-card p-5 sm:p-6 rounded-xl"
-            >
-              <h3 className="text-lg sm:text-xl font-bold text-foreground mb-4">Connect With Me</h3>
-              <div className="flex gap-3 sm:gap-4">
+            <div className="brutal-card bg-white p-6">
+              <h3 className="text-xl font-black text-foreground mb-4">Connect With Me</h3>
+              <div className="flex gap-4">
                 {socialLinks.map((social) => {
                   const Icon = social.icon;
                   return (
-                    <motion.a
+                    <a
                       key={social.name}
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`p-3 sm:p-4 rounded-full glass-card glass-hover text-foreground ${social.color} transition-colors`}
-                      whileHover={{ scale: 1.1, rotate: 5 }}
-                      whileTap={{ scale: 0.95 }}
+                      className="p-4 bg-black border-4 border-black shadow-[4px_4px_0px_0px_#FFD600] hover:shadow-[6px_6px_0px_0px_#FFD600] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all"
                     >
-                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
-                    </motion.a>
+                      <Icon className="w-6 h-6 text-white" />
+                    </a>
                   );
                 })}
               </div>
-            </motion.div>
+            </div>
           </motion.div>
 
           {/* Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
           >
-            <Card className="glass-card border-border">
-              <CardContent className="p-6 sm:p-8">
-                <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-6">
-                  Send Me a Message
-                </h3>
-                <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
-                  <div>
-                    <label htmlFor="name" className="text-xs sm:text-sm font-medium text-foreground mb-2 block">
-                      Your Name
-                    </label>
-                    <Input
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="John Doe"
-                      required
-                      className="glass-card border-border focus:border-accent"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="email" className="text-xs sm:text-sm font-medium text-foreground mb-2 block">
-                      Your Email
-                    </label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="john@example.com"
-                      required
-                      className="glass-card border-border focus:border-accent"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="message" className="text-xs sm:text-sm font-medium text-foreground mb-2 block">
-                      Your Message
-                    </label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="Tell me about your project or just say hi..."
-                      required
-                      rows={5}
-                      className="glass-card border-border focus:border-accent resize-none"
-                    />
-                  </div>
-                  
-                  <Button
-                    type="submit"
-                    size="lg"
-                    className="w-full bg-accent text-accent-foreground hover:bg-accent/90 glow"
-                  >
-                    <Send className="w-4 h-4 mr-2" />
-                    Send Message
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+            <div className="brutal-card bg-white p-8">
+              <h3 className="text-2xl font-black text-foreground mb-6">
+                Send Message
+              </h3>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label htmlFor="name" className="text-sm font-bold text-foreground mb-2 block">
+                    Your Name
+                  </label>
+                  <Input
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="John Doe"
+                    required
+                    className="border-4 border-black font-semibold focus:shadow-[4px_4px_0px_0px_#000000]"
+                  />
+                </div>
+                
+                <div>
+                  <label htmlFor="email" className="text-sm font-bold text-foreground mb-2 block">
+                    Your Email
+                  </label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="john@example.com"
+                    required
+                    className="border-4 border-black font-semibold focus:shadow-[4px_4px_0px_0px_#000000]"
+                  />
+                </div>
+                
+                <div>
+                  <label htmlFor="message" className="text-sm font-bold text-foreground mb-2 block">
+                    Your Message
+                  </label>
+                  <Textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Your message here..."
+                    required
+                    rows={5}
+                    className="border-4 border-black font-semibold resize-none focus:shadow-[4px_4px_0px_0px_#000000]"
+                  />
+                </div>
+                
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full bg-primary text-black border-4 border-black font-bold shadow-[6px_6px_0px_0px_#000000] hover:shadow-[8px_8px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all"
+                >
+                  <Send className="w-4 h-4 mr-2" />
+                  Send Message
+                </Button>
+              </form>
+            </div>
           </motion.div>
         </div>
 
@@ -243,9 +233,9 @@ export const Contact = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ delay: 0.8 }}
-          className="mt-16 sm:mt-20 text-center glass-card p-5 sm:p-6 rounded-xl"
+          className="mt-16 text-center brutal-card bg-black p-6"
         >
-          <p className="text-xs sm:text-sm text-muted-foreground">
+          <p className="text-white font-bold">
             © {new Date().getFullYear()} Surya Teja Batchu. All rights reserved.
           </p>
         </motion.div>

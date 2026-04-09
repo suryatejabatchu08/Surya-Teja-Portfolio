@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;800;900&family=Inter:wght@600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -14,71 +14,64 @@ body {
 }
 
 code {
-    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+    font-family: 'Courier New', Courier, monospace;
 }
 
 @layer base {
     :root {
-        /* Base Colors - Modern Dark Theme */
-        --background: 222 47% 11%;   /* Deep navy-black #0F1419 */
-        --foreground: 210 40% 98%;   /* Crisp white for text */
+        /* Neobrutalism Color Palette - NO BLUE! */
+        --background: 48 100% 98%;   /* Cream white #FFFEF2 */
+        --foreground: 0 0% 0%;       /* Pure black */
         
-        /* Card Colors - Glassmorphic */
-        --card: 222 47% 15%;         /* Slightly lighter than bg */
-        --card-foreground: 210 40% 98%;
+        /* Card Colors */
+        --card: 0 0% 100%;           /* White */
+        --card-foreground: 0 0% 0%;  /* Black */
         
         /* Popover */
-        --popover: 222 47% 13%;
-        --popover-foreground: 210 40% 98%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 0%;
         
-        /* Primary - Electric Blue */
-        --primary: 199 89% 48%;      /* Vibrant cyan-blue #0EA5E9 */
-        --primary-foreground: 0 0% 100%;
-        --primary-glow: 199 89% 60%; /* Brighter blue for glows */
+        /* Primary - Bright Yellow */
+        --primary: 45 100% 51%;      /* Electric Yellow #FFD600 */
+        --primary-foreground: 0 0% 0%;
         
-        /* Secondary - Purple */
-        --secondary: 271 81% 56%;    /* Rich purple #8B5CF6 */
+        /* Secondary - Hot Pink */
+        --secondary: 330 100% 50%;   /* Magenta Pink #FF006E */
         --secondary-foreground: 0 0% 100%;
         
-        /* Muted - Cool Grey */
-        --muted: 217 19% 27%;        /* #3D4451 */
-        --muted-foreground: 215 16% 65%;
+        /* Muted - Light Grey */
+        --muted: 0 0% 96%;
+        --muted-foreground: 0 0% 20%;
         
-        /* Accent - Neon Cyan */
-        --accent: 189 94% 43%;       /* Bright cyan #06B6D4 */
-        --accent-foreground: 0 0% 100%;
+        /* Accent - Lime Green */
+        --accent: 158 100% 50%;      /* Bright Lime #00FF88 */
+        --accent-foreground: 0 0% 0%;
+        
+        /* Additional Neobrutalism Colors */
+        --orange: 16 100% 50%;       /* Bright Orange #FF5100 */
+        --pink: 338 100% 65%;        /* Light Pink #FF4D94 */
         
         /* Destructive */
-        --destructive: 0 84% 60%;
-        --destructive-foreground: 0 0% 98%;
+        --destructive: 0 100% 50%;   /* Pure Red */
+        --destructive-foreground: 0 0% 100%;
         
-        /* Border & Input */
-        --border: 217 19% 25%;       /* Subtle border */
-        --input: 217 19% 27%;
-        --ring: 199 89% 48%;         /* Primary blue for focus */
+        /* Border & Input - Always Black! */
+        --border: 0 0% 0%;           /* Black borders */
+        --input: 0 0% 100%;
+        --ring: 45 100% 51%;         /* Yellow focus ring */
         
-        /* Glassmorphism specific */
-        --glass-bg: 222 47% 15%;     /* Base for glass cards */
-        --glass-border: 0 0% 100%;   /* White border with low opacity */
-        --glass-shadow: 222 47% 8%;  /* Dark shadow for depth */
+        /* Neobrutalist Shadows - Hard offset shadows */
+        --shadow-brutal: 6px 6px 0px 0px #000000;
+        --shadow-brutal-sm: 4px 4px 0px 0px #000000;
+        --shadow-brutal-lg: 8px 8px 0px 0px #000000;
+        --shadow-brutal-hover: 8px 8px 0px 0px #000000;
         
-        /* Gradients */
-        --gradient-primary: linear-gradient(135deg, hsl(199 89% 48%), hsl(189 94% 43%));
-        --gradient-secondary: linear-gradient(135deg, hsl(271 81% 56%), hsl(271 91% 65%));
-        --gradient-accent: linear-gradient(135deg, hsl(189 94% 43%), hsl(199 89% 60%));
-        --gradient-muted: linear-gradient(180deg, hsl(222 47% 11%), hsl(222 47% 15%));
-        --gradient-glow: radial-gradient(circle at center, hsl(199 89% 48% / 0.15), transparent 70%);
+        /* No gradients in neobrutalism - flat colors only */
         
-        /* Shadows - Glassmorphic */
-        --shadow-glass: 0 8px 32px 0 rgba(6, 182, 212, 0.15);
-        --shadow-glow: 0 0 40px hsl(199 89% 48% / 0.4);
-        --shadow-elegant: 0 10px 30px -10px hsl(189 94% 43% / 0.5);
+        /* Transitions - Snappier for neobrutalism */
+        --transition-brutal: 0.15s ease-out;
         
-        /* Animations */
-        --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        
-        --radius: 0.75rem;
+        --radius: 0px;  /* Sharp corners! */
     }
 }
 
@@ -93,57 +86,52 @@ code {
     
     h1, h2, h3, h4, h5, h6 {
         font-family: 'Space Grotesk', sans-serif;
+        font-weight: 800;
     }
 }
 
-/* Glassmorphism utilities */
+/* Neobrutalism utilities - NO glassmorphism! */
 @layer utilities {
-    .glass {
-        background: rgba(14, 165, 233, 0.05);
-        backdrop-filter: blur(16px) saturate(180%);
-        -webkit-backdrop-filter: blur(16px) saturate(180%);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+    .brutal-card {
+        background: hsl(var(--card));
+        border: 4px solid hsl(var(--border));
+        box-shadow: var(--shadow-brutal);
+        transition: all var(--transition-brutal);
     }
     
-    .glass-card {
-        background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(6, 182, 212, 0.04));
-        backdrop-filter: blur(20px) saturate(180%);
-        -webkit-backdrop-filter: blur(20px) saturate(180%);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: var(--shadow-glass);
+    .brutal-card:hover {
+        transform: translate(-4px, -4px);
+        box-shadow: var(--shadow-brutal-hover);
     }
     
-    .glass-hover {
-        transition: all var(--transition-smooth);
+    .brutal-card-sm {
+        background: hsl(var(--card));
+        border: 3px solid hsl(var(--border));
+        box-shadow: var(--shadow-brutal-sm);
     }
     
-    .glass-hover:hover {
-        background: rgba(14, 165, 233, 0.12);
-        border-color: rgba(6, 182, 212, 0.3);
-        transform: translateY(-2px);
-        box-shadow: 0 12px 40px 0 rgba(6, 182, 212, 0.25);
+    .brutal-border {
+        border: 4px solid hsl(var(--border));
     }
     
-    .glow {
-        box-shadow: 0 0 20px hsl(var(--accent) / 0.3);
+    .brutal-border-thick {
+        border: 6px solid hsl(var(--border));
     }
     
-    .glow-strong {
-        box-shadow: 0 0 40px hsl(var(--accent) / 0.5);
+    /* Text gradients - replaced with solid bold text */
+    .text-brutal-primary {
+        color: hsl(var(--primary));
+        text-shadow: 3px 3px 0px hsl(var(--border));
     }
     
-    .text-gradient {
-        background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+    .text-brutal-secondary {
+        color: hsl(var(--secondary));
+        text-shadow: 3px 3px 0px hsl(var(--border));
     }
     
-    .text-gradient-gold {
-        background: linear-gradient(135deg, hsl(var(--secondary)), hsl(43 60% 70%));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+    .text-brutal-accent {
+        color: hsl(var(--accent));
+        text-shadow: 2px 2px 0px hsl(var(--border));
     }
     
     /* Smooth scroll */
@@ -151,63 +139,52 @@ code {
         scroll-behavior: smooth;
     }
     
-    /* Custom scrollbar */
+    /* Custom scrollbar - neobrutalist style */
     ::-webkit-scrollbar {
-        width: 8px;
+        width: 12px;
     }
     
     ::-webkit-scrollbar-track {
         background: hsl(var(--background));
+        border-left: 3px solid hsl(var(--border));
     }
     
     ::-webkit-scrollbar-thumb {
-        background: hsl(var(--muted));
-        border-radius: 4px;
+        background: hsl(var(--primary));
+        border: 2px solid hsl(var(--border));
     }
     
     ::-webkit-scrollbar-thumb:hover {
         background: hsl(var(--accent));
     }
     
-    /* Animations */
-    @keyframes float {
+    /* Animations - simpler, snappier */
+    @keyframes bounce-brutal {
         0%, 100% {
-            transform: translateY(0px);
+            transform: translateY(0);
         }
         50% {
-            transform: translateY(-20px);
+            transform: translateY(-10px);
         }
     }
     
-    @keyframes pulse-glow {
-        0%, 100% {
-            opacity: 0.5;
+    @keyframes slide-in {
+        from {
+            transform: translateX(-100px);
+            opacity: 0;
         }
-        50% {
+        to {
+            transform: translateX(0);
             opacity: 1;
         }
     }
     
-    @keyframes gradient-shift {
-        0%, 100% {
-            background-position: 0% 50%;
-        }
-        50% {
-            background-position: 100% 50%;
-        }
+    .animate-bounce-brutal {
+        animation: bounce-brutal 2s ease-in-out infinite;
     }
     
-    .animate-float {
-        animation: float 6s ease-in-out infinite;
-    }
-    
-    .animate-pulse-glow {
-        animation: pulse-glow 3s ease-in-out infinite;
-    }
-    
-    .animate-gradient {
-        background-size: 200% 200%;
-        animation: gradient-shift 8s ease infinite;
+    .animate-slide-in {
+        animation: slide-in 0.5s ease-out;
     }
 }
 
