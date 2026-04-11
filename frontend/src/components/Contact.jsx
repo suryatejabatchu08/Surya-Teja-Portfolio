@@ -233,9 +233,10 @@ export const Contact = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ delay: 0.8 }}
-          className="mt-16 text-center brutal-card bg-black p-6"
+          className="mt-16 text-center border-4 border-black p-6"
+          style={{ backgroundColor: '#000000', boxShadow: '6px 6px 0px 0px #000000' }}
         >
-          <p className="text-white font-bold">
+          <p className="font-bold text-sm sm:text-base" style={{ color: '#FFFFFF' }}>
             © {new Date().getFullYear()} Surya Teja Batchu. All rights reserved.
           </p>
         </motion.div>
