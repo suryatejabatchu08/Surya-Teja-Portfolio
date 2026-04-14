@@ -76,10 +76,10 @@ export const Navigation = () => {
               <Button
                 variant="default"
                 size="sm"
-                className="ml-4 bg-primary text-black hover:bg-primary border-4 border-black font-bold shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all"
+                className="ml-4 bg-primary text-white hover:bg-primary border-4 border-black font-bold shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all"
                 onClick={(e) => handleNavClick(e, '#contact')}
               >
-                Get in Touch
+                🕸️ Contact
               </Button>
             </div>
 
@@ -121,10 +121,10 @@ export const Navigation = () => {
               ))}
               <Button
                 size="lg"
-                className="mt-8 bg-primary text-black border-4 border-black font-bold shadow-[6px_6px_0px_0px_#000000]"
+                className="mt-8 bg-primary text-white border-4 border-black font-bold shadow-[6px_6px_0px_0px_#000000]"
                 onClick={(e) => handleNavClick(e, '#contact')}
               >
-                Get in Touch
+                🕷️ Get in Touch
               </Button>
             </div>
           </motion.div>

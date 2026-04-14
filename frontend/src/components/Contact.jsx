@@ -81,9 +81,9 @@ export const Contact = () => {
           className="text-center mb-12 sm:mb-16"
         >
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground mb-4">
-            Get In <span className="text-brutal-secondary">Touch</span>
+            Get In <span className="text-brutal-primary">Touch 🕸️</span>
           </h2>
-          <div className="w-32 h-2 bg-secondary mx-auto border-2 border-black" />
+          <div className="w-32 h-2 bg-primary mx-auto border-2 border-black" />
         </motion.div>
 
         {/* Contact illustration */}
@@ -95,8 +95,8 @@ export const Contact = () => {
         >
           <div className="brutal-card bg-white p-8 max-w-sm mx-auto">
             <img 
-              src="https://static.prod-images.emergentagent.com/jobs/0499a619-ccd5-4248-a49d-04094e457b94/images/e5034232c021c0762854256fedf6f31aea73307e93b95291b55bb1e1577d694a.png"
-              alt="Contact illustration"
+              src="https://static.prod-images.emergentagent.com/jobs/0499a619-ccd5-4248-a49d-04094e457b94/images/e685b37f421d0ec1510113c7d7ceecbee0438d9213a198580a68085bae780ada.png"
+              alt="Spiderman contact illustration"
               className="w-full h-auto"
             />
           </div>

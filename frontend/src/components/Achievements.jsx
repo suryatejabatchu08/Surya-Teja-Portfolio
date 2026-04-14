@@ -44,9 +44,9 @@ export const Achievements = () => {
           className="text-center mb-12 sm:mb-16"
         >
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground mb-4">
-            Achievements & <span className="text-brutal-accent">Wins</span>
+            Achievements & <span className="text-brutal-primary">Wins 🏆</span>
           </h2>
-          <div className="w-32 h-2 bg-accent mx-auto border-2 border-black" />
+          <div className="w-32 h-2 bg-primary mx-auto border-2 border-black" />
         </motion.div>
 
         {/* Achievement illustration */}
@@ -58,8 +58,8 @@ export const Achievements = () => {
         >
           <div className="brutal-card bg-white p-8 max-w-md mx-auto">
             <img 
-              src="https://static.prod-images.emergentagent.com/jobs/0499a619-ccd5-4248-a49d-04094e457b94/images/8aba80e11551bf360974b5a8d175191cf881f0ade7b660eb4ad416f0445facd9.png"
-              alt="Achievements illustration"
+              src="https://static.prod-images.emergentagent.com/jobs/0499a619-ccd5-4248-a49d-04094e457b94/images/2d747c5d651e3af9c46425b5b9ffeacbb1b8b6e57e016d431f3fac822399aa6f.png"
+              alt="Spiderman achievements illustration"
               className="w-full h-auto"
             />
           </div>

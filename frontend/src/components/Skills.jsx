@@ -45,9 +45,9 @@ export const Skills = () => {
           className="text-center mb-12 sm:mb-16"
         >
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground mb-4">
-            Skills & <span className="text-brutal-primary">Expertise</span>
+            Skills & <span className="text-brutal-primary">Expertise 🕸️</span>
           </h2>
-          <div className="w-32 h-2 bg-accent mx-auto border-2 border-black" />
+          <div className="w-32 h-2 bg-primary mx-auto border-2 border-black" />
         </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
@@ -83,14 +83,12 @@ export const Skills = () => {
           transition={{ delay: 0.6 }}
           className="mt-12 brutal-card bg-white p-8 text-center"
         >
-          <h3 className="text-2xl font-black text-foreground mb-6">
-            🏆 200+ Problems Solved Across Platforms
+          <h3 className="text-2xl font-black text-foreground mb-6 flex items-center justify-center gap-2">
+            🕷️ 200+ Problems Solved - With Great Power Comes Great Code!
           </h3>
-          <img 
-            src="https://static.prod-images.emergentagent.com/jobs/0499a619-ccd5-4248-a49d-04094e457b94/images/ecfea5e45350864df2e63b3173a10a058ba210c32bc1501414b0a29d78491de7.png"
-            alt="Coding illustration"
-            className="w-full max-w-md mx-auto"
-          />
+          <div className="max-w-md mx-auto bg-primary border-4 border-black p-4 shadow-[6px_6px_0px_0px_#000000]">
+            <p className="text-white font-bold text-lg">Swinging through algorithms like Spidey through NYC!</p>
+          </div>
         </motion.div>
       </div>
     </section>

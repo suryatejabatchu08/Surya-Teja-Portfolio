@@ -29,8 +29,8 @@ export const Hero = () => {
                 transition={{ delay: 0.1 }}
                 className="inline-block"
               >
-                <span className="px-4 py-2 bg-accent border-4 border-black text-black font-bold text-sm sm:text-base shadow-[4px_4px_0px_0px_#000000]">
-                  👋 Hello, I'm
+                <span className="px-4 py-2 bg-primary border-4 border-black text-white font-bold text-sm sm:text-base shadow-[4px_4px_0px_0px_#000000]">
+                  🕷️ Hey, I'm
                 </span>
               </motion.div>
               
@@ -74,15 +74,15 @@ export const Hero = () => {
             >
               <Button
                 size="lg"
-                className="bg-primary text-black hover:bg-primary border-4 border-black font-bold shadow-[6px_6px_0px_0px_#000000] hover:shadow-[8px_8px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all w-full sm:w-auto"
+                className="bg-primary text-white hover:bg-primary border-4 border-black font-bold shadow-[6px_6px_0px_0px_#000000] hover:shadow-[8px_8px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all w-full sm:w-auto"
                 onClick={() => handleScroll('#projects')}
               >
-                View My Work
+                🕸️ View My Work
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="bg-white border-4 border-black font-bold shadow-[6px_6px_0px_0px_#000000] hover:shadow-[8px_8px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all w-full sm:w-auto"
+                className="bg-secondary text-white border-4 border-black font-bold shadow-[6px_6px_0px_0px_#000000] hover:shadow-[8px_8px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all w-full sm:w-auto"
                 onClick={() => handleScroll('#contact')}
               >
                 Get in Touch
@@ -139,16 +139,18 @@ export const Hero = () => {
               </div>
               
               {/* Stats card overlay */}
-              <div className="absolute -bottom-6 -right-6 bg-secondary border-4 border-black p-4 sm:p-6 shadow-[8px_8px_0px_0px_#000000] max-w-[280px]">
+              <div className="absolute -bottom-6 -right-6 bg-primary border-4 border-black p-4 sm:p-6 shadow-[8px_8px_0px_0px_#000000] max-w-[280px]">
                 <div className="space-y-2">
-                  <h3 className="text-sm font-bold text-white">Quick Stats</h3>
+                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    🕷️ Quick Stats
+                  </h3>
                   <div className="flex gap-4">
                     <div className="text-center">
-                      <p className="text-2xl sm:text-3xl font-black text-primary">200+</p>
+                      <p className="text-2xl sm:text-3xl font-black text-white">200+</p>
                       <p className="text-xs text-white font-bold">Problems</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-2xl sm:text-3xl font-black text-accent">3+</p>
+                      <p className="text-2xl sm:text-3xl font-black text-white">3+</p>
                       <p className="text-xs text-white font-bold">Wins</p>
                     </div>
                   </div>
@@ -167,10 +169,10 @@ export const Hero = () => {
       >
         <button
           onClick={() => handleScroll('#about')}
-          className="p-3 bg-accent border-4 border-black shadow-[4px_4px_0px_0px_#000000]"
+          className="p-3 bg-primary border-4 border-black shadow-[4px_4px_0px_0px_#000000]"
           aria-label="Scroll down"
         >
-          <ArrowDown size={24} className="text-black" />
+          <ArrowDown size={24} className="text-white" />
         </button>
       </motion.div>
     </section>

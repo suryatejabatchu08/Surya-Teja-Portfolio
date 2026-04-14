@@ -39,7 +39,7 @@ export const About = () => {
           className="text-center mb-12 sm:mb-16"
         >
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground mb-4">
-            About <span className="text-brutal-accent">Me</span>
+            About <span className="text-brutal-primary">Me 🕷️</span>
           </h2>
           <p className="text-base sm:text-lg font-bold text-foreground/80 max-w-2xl mx-auto px-4">
             A passionate developer with a strong foundation in AI/ML
