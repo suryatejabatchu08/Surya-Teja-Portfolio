@@ -121,7 +121,7 @@ export const Hero = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right Content - Illustration */}
+          {/* Right Content - Spiderman Themed Hero Image */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -129,13 +129,80 @@ export const Hero = () => {
             className="relative mt-8 lg:mt-0"
           >
             <div className="relative">
-              {/* Main illustration */}
-              <div className="brutal-card p-6 sm:p-8 bg-white">
-                <img 
-                  src="https://static.prod-images.emergentagent.com/jobs/0499a619-ccd5-4248-a49d-04094e457b94/images/9d3443a3b9d6a9602ce3f7e24cff2414d597d14ee0e21afcd75e3e76e8ef0aac.png"
-                  alt="Developer illustration"
-                  className="w-full h-auto"
-                />
+              {/* Spiderman themed hero card */}
+              <div className="brutal-card p-6 sm:p-8 bg-white relative overflow-hidden">
+                {/* Spider web background pattern */}
+                <div className="absolute inset-0 opacity-10">
+                  <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <pattern id="web" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                        <circle cx="50" cy="50" r="2" fill="black"/>
+                        <line x1="50" y1="50" x2="50" y2="0" stroke="black" strokeWidth="1"/>
+                        <line x1="50" y1="50" x2="100" y2="25" stroke="black" strokeWidth="1"/>
+                        <line x1="50" y1="50" x2="100" y2="75" stroke="black" strokeWidth="1"/>
+                        <line x1="50" y1="50" x2="50" y2="100" stroke="black" strokeWidth="1"/>
+                        <line x1="50" y1="50" x2="0" y2="75" stroke="black" strokeWidth="1"/>
+                        <line x1="50" y1="50" x2="0" y2="25" stroke="black" strokeWidth="1"/>
+                        <circle cx="50" cy="50" r="15" fill="none" stroke="black" strokeWidth="0.5"/>
+                        <circle cx="50" cy="50" r="30" fill="none" stroke="black" strokeWidth="0.5"/>
+                      </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#web)"/>
+                  </svg>
+                </div>
+                
+                {/* Main illustration area */}
+                <div className="relative z-10 space-y-6">
+                  {/* Spiderman mask icon */}
+                  <div className="flex justify-center mb-6">
+                    <div className="relative">
+                      <div className="w-32 h-32 bg-primary border-4 border-black shadow-[6px_6px_0px_0px_#000000] relative overflow-hidden">
+                        {/* Spiderman mask eyes */}
+                        <div className="absolute top-8 left-4 w-12 h-10 bg-white border-2 border-black transform -skew-x-12" 
+                          style={{ clipPath: 'polygon(20% 0%, 100% 0%, 80% 100%, 0% 100%)' }} />
+                        <div className="absolute top-8 right-4 w-12 h-10 bg-white border-2 border-black transform skew-x-12" 
+                          style={{ clipPath: 'polygon(0% 0%, 80% 0%, 100% 100%, 20% 100%)' }} />
+                        {/* Web pattern on mask */}
+                        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 128 128">
+                          <line x1="64" y1="0" x2="64" y2="128" stroke="black" strokeWidth="2"/>
+                          <line x1="0" y1="64" x2="128" y2="64" stroke="black" strokeWidth="2"/>
+                          <circle cx="64" cy="64" r="40" fill="none" stroke="black" strokeWidth="1.5"/>
+                          <circle cx="64" cy="64" r="20" fill="none" stroke="black" strokeWidth="1.5"/>
+                        </svg>
+                      </div>
+                      <div className="absolute -top-2 -right-2 w-8 h-8 bg-secondary border-2 border-black" />
+                      <div className="absolute -bottom-2 -left-2 w-8 h-8 bg-secondary border-2 border-black" />
+                    </div>
+                  </div>
+                  
+                  {/* Code blocks */}
+                  <div className="space-y-3">
+                    <div className="bg-secondary/90 border-4 border-black p-4 font-mono text-white text-sm">
+                      <p className="font-bold">&lt;Developer /&gt;</p>
+                      <p className="text-xs mt-1 opacity-80">Building web experiences</p>
+                    </div>
+                    
+                    <div className="bg-primary border-4 border-black p-3 flex items-center justify-between">
+                      <span className="font-bold text-white text-sm">🕸️ Web Slinging</span>
+                      <div className="flex gap-1">
+                        <div className="w-2 h-2 bg-white" />
+                        <div className="w-2 h-2 bg-white" />
+                        <div className="w-2 h-2 bg-white" />
+                      </div>
+                    </div>
+                    
+                    <div className="bg-white border-4 border-black p-3 flex items-center gap-2">
+                      <div className="w-3 h-3 bg-primary border-2 border-black" />
+                      <span className="font-bold text-sm">AI/ML Powers</span>
+                      <span className="ml-auto text-xs font-bold">ACTIVE</span>
+                    </div>
+                  </div>
+                  
+                  {/* Spider icon at bottom */}
+                  <div className="flex justify-center pt-4">
+                    <div className="text-4xl">🕷️</div>
+                  </div>
+                </div>
               </div>
               
               {/* Stats card overlay */}
