@@ -90,7 +90,6 @@ export const Skills = () => {
             {['LeetCode', 'Code360', 'HackerRank', 'CodeChef', 'Codeforces'].map((platform) => (
               <div key={platform} className="brutal-card-sm bg-primary p-4 hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform">
                 <p className="font-black text-white text-sm">{platform}</p>
-                <p className="text-xs text-white/80 mt-1">200+ solved</p>
               </div>
             ))}
           </div>

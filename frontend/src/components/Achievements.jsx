@@ -84,8 +84,8 @@ export const Achievements = () => {
                 transition={{ delay: index * 0.15, duration: 0.5 }}
               >
                 <div className={`brutal-card ${achievement.color} p-6 text-center h-full hover:translate-x-[-4px] hover:translate-y-[-4px] transition-transform`}>
-                  <div className="inline-flex p-4 bg-black mb-4">
-                    <Icon className="w-10 h-10 text-white" />
+                  <div className="inline-flex p-4 bg-white mb-4">
+                    <Icon className="w-10 h-10 text-black" />
                   </div>
                   <div>
                     <h3 className="text-3xl font-black text-white mb-2">
@@ -94,10 +94,10 @@ export const Achievements = () => {
                     <p className="text-base font-bold text-white mb-1">
                       {achievement.event}
                     </p>
-                    <p className="text-sm font-semibold text-white/80">
+                    <p className="text-sm font-semibold text-white/90">
                       {achievement.details}
                     </p>
-                    <p className="text-xs font-semibold text-white/70 mt-2">
+                    <p className="text-xs font-semibold text-white/80 mt-2">
                       {achievement.organizer}
                     </p>
                   </div>
