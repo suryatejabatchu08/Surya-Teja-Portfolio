@@ -76,6 +76,7 @@ export const Achievements = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
           {achievements.map((achievement, index) => {
             const Icon = achievement.icon;
+            const bgColor = achievement.color === 'bg-primary' ? 'bg-primary' : 'bg-secondary';
             return (
               <motion.div
                 key={achievement.event}
@@ -83,8 +84,8 @@ export const Achievements = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ delay: index * 0.15, duration: 0.5 }}
               >
-                <div className={`brutal-card ${achievement.color} p-6 text-center h-full hover:translate-x-[-4px] hover:translate-y-[-4px] transition-transform`}>
-                  <div className="inline-flex p-4 bg-white mb-4">
+                <div className={`${bgColor} border-4 border-black p-6 text-center h-full shadow-[6px_6px_0px_0px_#000000] hover:shadow-[8px_8px_0px_0px_#000000] hover:translate-x-[-4px] hover:translate-y-[-4px] transition-all`}>
+                  <div className="inline-flex p-4 bg-white border-2 border-black mb-4">
                     <Icon className="w-10 h-10 text-black" />
                   </div>
                   <div>
