@@ -81,6 +81,13 @@ code {
     
     body {
         @apply bg-background text-foreground;
+        cursor: url('https://customer-assets.emergentagent.com/job_aesthetic-folio-7/artifacts/k9y881n0_Spider-Man--cursor--SweezyCursors..cur'), auto;
+    }
+    
+    /* Pointer cursor for clickable elements */
+    a, button, [role="button"], input[type="submit"], input[type="button"], 
+    .cursor-pointer, [onclick], select, [tabindex]:not([tabindex="-1"]) {
+        cursor: url('https://customer-assets.emergentagent.com/job_aesthetic-folio-7/artifacts/2toa8iyd_Spider-Man--pointer--SweezyCursors..cur'), pointer;
     }
     
     h1, h2, h3, h4, h5, h6 {
