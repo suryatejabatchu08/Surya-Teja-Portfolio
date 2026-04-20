@@ -87,10 +87,22 @@ export const Skills = () => {
             🕷️ Coding Platforms - Web Slinging Through Code!
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-            {['LeetCode', 'Code360', 'HackerRank', 'CodeChef', 'Codeforces'].map((platform) => (
-              <div key={platform} className="bg-primary border-4 border-black p-4 shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all">
-                <p className="font-black text-white text-sm">{platform}</p>
-              </div>
+            {[
+              { name: 'LeetCode', url: 'https://leetcode.com/u/suryateja6295' },
+              { name: 'Code360', url: 'https://www.naukri.com/code360/profile/2ca4cddb-79f5-46c2-a844-d2e4e610b371' },
+              { name: 'HackerRank', url: 'https://www.hackerrank.com/profile/AP23110010549' },
+              { name: 'CodeChef', url: 'https://www.codechef.com/users/suryateja6295' },
+              { name: 'Codeforces', url: 'https://codeforces.com/profile/suryateja6295' }
+            ].map((platform) => (
+              <a
+                key={platform.name}
+                href={platform.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-primary border-4 border-black p-4 shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all block cursor-pointer"
+              >
+                <p className="font-black text-white text-sm">{platform.name}</p>
+              </a>
             ))}
           </div>
         </motion.div>
