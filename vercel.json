@@ -1,19 +1,13 @@
 {
-  "version": 2,
-  "installCommand": "cd frontend && npm install --legacy-peer-deps",
-  "buildCommand": "cd frontend && npm run build",
-  "outputDirectory": "frontend/build",
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "/api/index.py"
+  "experimentalServices": {
+    "frontend": {
+      "entrypoint": "frontend",
+      "routePrefix": "/",
+      "framework": "create-react-app"
     },
-    {
-      "handle": "filesystem"
-    },
-    {
-      "src": "/.*",
-      "dest": "/index.html"
+    "backend": {
+      "entrypoint": "api",
+      "routePrefix": "/api"
     }
-  ]
+  }
 }
