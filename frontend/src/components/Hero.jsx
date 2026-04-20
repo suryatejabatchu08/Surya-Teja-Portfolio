@@ -51,7 +51,7 @@ export const Hero = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
               >
-                Data Scientist & AI Engineer
+                Full-Stack Developer & AI Engineer
               </motion.p>
               
               <motion.p
@@ -60,8 +60,8 @@ export const Hero = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                Computer Science student at SRM University AP, passionate about building intelligent systems 
-                and solving complex problems with AI/ML.
+                Computer Science student at SRM University AP, building end-to-end web applications 
+                and intelligent AI systems. From React frontends to FastAPI backends, and everything in between!
               </motion.p>
             </div>
 

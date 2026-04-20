@@ -97,9 +97,14 @@ export const About = () => {
                 💡 What I Do
               </h3>
               <p className="text-sm sm:text-base font-semibold text-foreground/80 leading-relaxed">
-                I specialize in building intelligent systems using cutting-edge AI/ML technologies. 
-                My expertise spans from developing efficient LLM integrations and AI agents to creating 
-                scalable full-stack applications.
+                I'm a <span className="text-primary font-bold">full-stack developer</span> who builds complete web applications 
+                from pixel-perfect frontends to robust backends. Whether it's crafting responsive UIs with React, 
+                building scalable APIs with FastAPI, or integrating real-time features with WebRTC and WebSockets.
+              </p>
+              <p className="text-sm sm:text-base font-semibold text-foreground/80 leading-relaxed mt-3">
+                Beyond web dev, I specialize in <span className="text-primary font-bold">AI/ML engineering</span> - developing 
+                intelligent systems with LLMs, RAG pipelines, and vector databases. From NLP models to AI agents, 
+                I bridge the gap between traditional development and cutting-edge AI technologies.
               </p>
             </div>
 
