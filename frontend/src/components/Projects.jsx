@@ -10,12 +10,20 @@ export const Projects = () => {
 
   const projects = [
     {
+      title: 'Multilingual Govt Scheme System',
+      description: 'RAG pipeline using HuggingFace embeddings and ChromaDB for government schemes. Multilingual NLP workflow supporting 13+ languages with translation, retrieval, and LLM generation.',
+      technologies: ['Python', 'FastAPI', 'RAG', 'ChromaDB', 'LLMs'],
+      github: '#',
+      demo: '#',
+      color: 'bg-primary'
+    },
+    {
       title: 'BondBox',
       description: 'Collaborative virtual study-room platform with Pomodoro timer, real-time video/voice calling using WebRTC and WebSockets.',
       technologies: ['React', 'FastAPI', 'WebRTC', 'Redis'],
       github: '#',
       demo: '#',
-      color: 'bg-primary'
+      color: 'bg-secondary'
     },
     {
       title: 'Digit Recognition',
@@ -23,7 +31,7 @@ export const Projects = () => {
       technologies: ['Python', 'PyTorch', 'LeNet5'],
       github: '#',
       demo: null,
-      color: 'bg-accent'
+      color: 'bg-primary'
     },
     {
       title: 'Password Manager',

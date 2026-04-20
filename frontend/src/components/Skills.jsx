@@ -10,28 +10,28 @@ export const Skills = () => {
   const skillCategories = [
     {
       title: 'Languages',
-      skills: ['C++', 'Java', 'Python', 'JavaScript', 'PHP', 'C'],
+      skills: ['C++', 'Java', 'Python', 'JavaScript', 'PHP', 'C', 'Dart'],
       color: 'bg-primary'
     },
     {
       title: 'Frameworks & Tools',
-      skills: ['React', 'FastAPI', 'Git', 'GitHub', 'Linux', 'Shell', 'Figma'],
-      color: 'bg-accent'
-    },
-    {
-      title: 'Databases & Cloud',
-      skills: ['MySQL', 'PostgreSQL', 'Supabase', 'GCP', 'Vercel'],
+      skills: ['React', 'FastAPI', 'Node.js', 'Flutter', 'Git', 'GitHub', 'Docker', 'Linux', 'Shell', 'Figma'],
       color: 'bg-secondary'
     },
     {
+      title: 'Databases & Cloud',
+      skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'Supabase', 'GCP', 'Vercel'],
+      color: 'bg-primary'
+    },
+    {
       title: 'AI/ML',
-      skills: ['Machine Learning', 'NLP', 'Hugging Face', 'LangChain', 'FAISS', 'ChromaDB', 'CrewAI'],
-      color: 'bg-orange-500'
+      skills: ['Machine Learning', 'NLP', 'Hugging Face', 'LangChain', 'RAG', 'FAISS', 'ChromaDB', 'CrewAI'],
+      color: 'bg-secondary'
     },
     {
       title: 'Core CS',
       skills: ['DSA', 'OOP', 'DBMS', 'OS', 'Networks'],
-      color: 'bg-pink-500'
+      color: 'bg-primary'
     }
   ];
 
@@ -84,10 +84,15 @@ export const Skills = () => {
           className="mt-12 brutal-card bg-white p-8 text-center"
         >
           <h3 className="text-2xl font-black text-foreground mb-6 flex items-center justify-center gap-2">
-            🕷️ 200+ Problems Solved - With Great Power Comes Great Code!
+            🕷️ Coding Platforms - Web Slinging Through Code!
           </h3>
-          <div className="max-w-md mx-auto bg-primary border-4 border-black p-4 shadow-[6px_6px_0px_0px_#000000]">
-            <p className="text-white font-bold text-lg">Swinging through algorithms like Spidey through NYC!</p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            {['LeetCode', 'Code360', 'HackerRank', 'CodeChef', 'Codeforces'].map((platform) => (
+              <div key={platform} className="brutal-card-sm bg-primary p-4 hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform">
+                <p className="font-black text-white text-sm">{platform}</p>
+                <p className="text-xs text-white/80 mt-1">200+ solved</p>
+              </div>
+            ))}
           </div>
         </motion.div>
       </div>

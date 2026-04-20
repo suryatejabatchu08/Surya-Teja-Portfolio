@@ -18,11 +18,19 @@ export const Achievements = () => {
     },
     {
       icon: Medal,
+      title: '2nd Place',
+      event: 'Singularity Lab Hackathon',
+      details: 'Top performer',
+      organizer: 'Singularity Lab',
+      color: 'bg-secondary'
+    },
+    {
+      icon: Medal,
       title: '5th Place',
       event: 'Hackverse Hackathon',
       details: '120+ teams',
       organizer: 'JNTU Kakinada',
-      color: 'bg-accent'
+      color: 'bg-primary'
     },
     {
       icon: Award,
@@ -80,16 +88,16 @@ export const Achievements = () => {
                     <Icon className="w-10 h-10 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-3xl font-black text-black mb-2">
+                    <h3 className="text-3xl font-black text-white mb-2">
                       {achievement.title}
                     </h3>
-                    <p className="text-base font-bold text-black mb-1">
+                    <p className="text-base font-bold text-white mb-1">
                       {achievement.event}
                     </p>
-                    <p className="text-sm font-semibold text-black/80">
+                    <p className="text-sm font-semibold text-white/80">
                       {achievement.details}
                     </p>
-                    <p className="text-xs font-semibold text-black/70 mt-2">
+                    <p className="text-xs font-semibold text-white/70 mt-2">
                       {achievement.organizer}
                     </p>
                   </div>
@@ -108,15 +116,15 @@ export const Achievements = () => {
         >
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             <div>
-              <div className="text-4xl sm:text-5xl font-black text-brutal-primary mb-2">3+</div>
+              <div className="text-4xl sm:text-5xl font-black text-brutal-primary mb-2">4+</div>
               <div className="text-sm font-bold">Hackathons Won</div>
             </div>
             <div>
-              <div className="text-4xl sm:text-5xl font-black text-brutal-accent mb-2">200+</div>
+              <div className="text-4xl sm:text-5xl font-black text-brutal-primary mb-2">200+</div>
               <div className="text-sm font-bold">Problems Solved</div>
             </div>
             <div>
-              <div className="text-4xl sm:text-5xl font-black text-brutal-secondary mb-2">2</div>
+              <div className="text-4xl sm:text-5xl font-black text-brutal-primary mb-2">2</div>
               <div className="text-sm font-bold">Certifications</div>
             </div>
             <div>
