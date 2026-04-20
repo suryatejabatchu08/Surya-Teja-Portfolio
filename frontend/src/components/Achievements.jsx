@@ -117,7 +117,7 @@ export const Achievements = () => {
         >
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             <div>
-              <div className="text-4xl sm:text-5xl font-black text-brutal-primary mb-2">4+</div>
+              <div className="text-4xl sm:text-5xl font-black text-brutal-primary mb-2">3+</div>
               <div className="text-sm font-bold">Hackathons Won</div>
             </div>
             <div>
