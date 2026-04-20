@@ -13,33 +13,41 @@ export const Projects = () => {
       title: 'Multilingual Govt Scheme System',
       description: 'RAG pipeline using HuggingFace embeddings and ChromaDB for government schemes. Multilingual NLP workflow supporting 13+ languages with translation, retrieval, and LLM generation.',
       technologies: ['Python', 'FastAPI', 'RAG', 'ChromaDB', 'LLMs'],
-      github: '#',
-      demo: '#',
+      github: 'https://github.com/suryatejabatchu08/CivInsight',
+      demo: null,
       color: 'bg-primary'
+    },
+    {
+      title: 'Hospital Management System',
+      description: 'Comprehensive hospital management solution for patient records, appointments, billing, and medical staff coordination. Built with modern full-stack architecture.',
+      technologies: ['Full-Stack', 'Database', 'System Design'],
+      github: 'https://github.com/suryatejabatchu08/Hospital-Management-System',
+      demo: null,
+      color: 'bg-secondary'
     },
     {
       title: 'BondBox',
       description: 'Collaborative virtual study-room platform with Pomodoro timer, real-time video/voice calling using WebRTC and WebSockets.',
       technologies: ['React', 'FastAPI', 'WebRTC', 'Redis'],
-      github: '#',
-      demo: '#',
-      color: 'bg-secondary'
+      github: 'https://github.com/suryatejabatchu08/BondBox',
+      demo: null,
+      color: 'bg-primary'
     },
     {
       title: 'Digit Recognition',
       description: 'CNN model for handwritten digit classification using LeNet5 architecture on MNIST dataset with PyTorch.',
       technologies: ['Python', 'PyTorch', 'LeNet5'],
-      github: '#',
+      github: 'https://github.com/suryatejabatchu08/Handwritten-Digit-Recognition-with-LeNet5-Model-in-Pytorch',
       demo: null,
-      color: 'bg-primary'
+      color: 'bg-secondary'
     },
     {
       title: 'Password Manager',
       description: 'Secure password manager with cryptographic techniques for password encryption and decryption.',
       technologies: ['C++', 'Cryptography'],
-      github: '#',
+      github: 'https://github.com/suryatejabatchu08/Password-Manager',
       demo: null,
-      color: 'bg-secondary'
+      color: 'bg-primary'
     }
   ];
 
