@@ -75,19 +75,29 @@ code {
 }
 
 @layer base {
+    :root {
+        --app-cursor: url('https://customer-assets.emergentagent.com/job_aesthetic-folio-7/artifacts/k9y881n0_Spider-Man--cursor--SweezyCursors..cur') 8 2;
+        --app-pointer: url('https://customer-assets.emergentagent.com/job_aesthetic-folio-7/artifacts/2toa8iyd_Spider-Man--pointer--SweezyCursors..cur') 16 16;
+    }
+
     * {
         @apply border-border;
+        cursor: var(--app-cursor), auto;
     }
     
     body {
         @apply bg-background text-foreground;
-        cursor: url('https://customer-assets.emergentagent.com/job_aesthetic-folio-7/artifacts/k9y881n0_Spider-Man--cursor--SweezyCursors..cur'), auto;
     }
     
     /* Pointer cursor for clickable elements */
-    a, button, [role="button"], input[type="submit"], input[type="button"], 
+    a, button, label, summary, [role="button"], [role="menuitem"],
+    input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"],
     .cursor-pointer, [onclick], select, [tabindex]:not([tabindex="-1"]) {
-        cursor: url('https://customer-assets.emergentagent.com/job_aesthetic-folio-7/artifacts/2toa8iyd_Spider-Man--pointer--SweezyCursors..cur'), pointer;
+        cursor: var(--app-pointer), pointer !important;
+    }
+
+    input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"] {
+        cursor: text;
     }
     
     h1, h2, h3, h4, h5, h6 {
