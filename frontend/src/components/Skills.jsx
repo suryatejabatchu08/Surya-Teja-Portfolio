@@ -88,7 +88,7 @@ export const Skills = () => {
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
             {['LeetCode', 'Code360', 'HackerRank', 'CodeChef', 'Codeforces'].map((platform) => (
-              <div key={platform} className="brutal-card-sm bg-primary p-4 hover:translate-x-[-2px] hover:translate-y-[-2px] transition-transform">
+              <div key={platform} className="bg-primary border-4 border-black p-4 shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all">
                 <p className="font-black text-white text-sm">{platform}</p>
               </div>
             ))}
