@@ -1,59 +1,38 @@
-# Surya Teja Portfolio
+# Surya Teja Batchu | Software & AI Engineering
 
-## Backend storage
+My portfolio showcases the AI systems, search tools and real-time applications I’ve built. Each project includes a workflow diagram and an expandable **Under the hood** section explaining the engineering decisions.
 
-The backend now uses Supabase instead of MongoDB for the `/api/status` endpoints.
+## Featured projects
 
-### Required environment variables
+- [AI Startup Co-Founder Agent](https://github.com/suryatejabatchu08/CoFounder-Agent) coordinates 16 agents to research a business idea and build a startup plan.
+- [SchemeFinder](https://github.com/suryatejabatchu08/CivInsight) combines keyword and semantic search to answer questions about Indian government schemes in 13+ languages.
+- [BondBox](https://github.com/suryatejabatchu08/BondBox) brings video calls, screen sharing and a focus timer into a [shared study room](https://bond-box.vercel.app/).
+- **LIAOVS** is a research prototype for shortening surveillance footage while preserving interactions between people.
 
-Set these in `backend/.env`:
+## Run locally
 
-```env
-SUPABASE_URL=https://your-project-ref.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-SUPABASE_TABLE=status_checks
+The portfolio is a static React site. It runs without a backend, database or API keys.
+
+With Node.js and npm installed, run these commands from the repository root.
+
+```sh
+npm ci --prefix frontend
+npm start --prefix frontend
 ```
 
-The backend now allows requests from any origin, which is suitable for deployment when you do not need credentialed browser requests.
+Open [localhost:3000](http://localhost:3000) or the address printed by the development server.
 
-### Supabase table
+## Edit the portfolio
 
-Create a table named `status_checks` with these columns:
+- [Project data and contact links](frontend/src/components/portfolio.js)
+- [Page sections](frontend/src/components/) and [section order](frontend/src/App.js)
+- [Global styles](frontend/src/index.css) and [responsive layout](frontend/src/App.css)
+- [Public assets](frontend/public/), including SVG artwork, fonts and audio
 
-```sql
-create table if not exists public.status_checks (
-	id text primary key,
-	client_name text not null,
-	timestamp timestamptz not null default now()
-);
+## Build and deploy
+
+```sh
+npm run build --prefix frontend
 ```
 
-If Row Level Security is enabled, use the service role key from the backend or add policies that allow the backend to insert and read rows.
-
-## Deploy to Vercel (Frontend + FastAPI)
-
-This repository is configured for a single Vercel project:
-
-- Frontend static build from `frontend/`
-- FastAPI backend as serverless function at `/api/*` via `api/index.py`
-
-### Steps
-
-1. Push this repository to GitHub.
-2. In Vercel, click **Add New Project** and import this repo.
-3. Keep the root directory as repository root (do not change to `frontend`).
-4. In project settings, add these environment variables:
-
-```env
-SUPABASE_URL=https://your-project-ref.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-SUPABASE_TABLE=status_checks
-```
-
-5. Deploy.
-
-### Notes
-
-- Vercel config is in `vercel.json`.
-- API routes will be available at `/api/*` (for example `/api/status`).
-- SPA routes are redirected to `index.html` so React Router paths load correctly.
+The production files are written to `frontend/build/`. To deploy on Vercel, keep the repository root as the project root. [vercel.json](vercel.json) specifies the install command, build command and output directory.
