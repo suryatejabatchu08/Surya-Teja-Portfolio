@@ -1,237 +1,129 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;800;900&family=Inter:wght@600;700;800&display=swap');
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-body {
-    margin: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-        sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+@font-face {
+  font-family: Bangers;
+  src: /* webpackIgnore: true */ url('/fonts/bangers/files/bangers-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Geist;
+  src: /* webpackIgnore: true */ url('/fonts/files/geist-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --paper: #fff8e8;
+  --ink: #180f13;
+  --body: #423438;
+  --quiet: #69565a;
+  --red: #c91924;
+  --blush: #ffdbce;
+  --crimson: #991323;
+  --gold: #ffcc37;
+  --hover: #9a111c;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --header: 80px;
+  scroll-padding-top: var(--header);
+  font: 16px/1.6 Geist, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, dl, dd, figure { margin: 0; }
+p, dd { color: var(--body); text-wrap: pretty; }
+a, button, summary {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color .18s ease-out, background-color .18s ease-out;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+.lucide { width: 18px; height: 18px; stroke-width: 1.65; }
+a:hover, button:hover, summary:hover { color: var(--hover); }
+:focus-visible { outline: 3px solid var(--hover); outline-offset: 4px; }
+::selection { background: var(--gold); color: var(--ink); }
+h1, h2, h3 { font-weight: 800; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+h1, h2 { font-family: Bangers, Impact, sans-serif; font-weight: 400; letter-spacing: .02em; }
+h2 { font-size: clamp(36px, 3.7vw, 54px); line-height: 1.06; }
+h3 { font-size: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
-code {
-    font-family: 'Courier New', Courier, monospace;
+
+/* The comic print fades out before the text column. */
+#root { isolation: isolate; }
+#root::before, #root::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  inset: var(--header) 0 0;
+}
+#root::before {
+  background: radial-gradient(circle, #9d361e55 1.2px, transparent 1.4px) 0 0 / 7px 7px;
+  mask-image: linear-gradient(90deg, black, transparent 8%, transparent 90%, black);
+}
+#root::after {
+  --edge: clamp(52px, 7vw, 144px);
+  background: /* webpackIgnore: true */ url('/margin.svg') left top / var(--edge) 100% no-repeat;
+}
+@media (min-width: 841px) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: var(--header) 0 0 auto;
+    width: clamp(52px, 7vw, 144px);
+    background: /* webpackIgnore: true */ url('/margin.svg') center / 100% 100% no-repeat;
+    transform: rotate(180deg);
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+@media (max-width: 1050px) {
+  #root::before { mask-image: linear-gradient(90deg, black, transparent 5%, transparent 95%, black); }
+  #root::after, body::after { width: 4vw; --edge: 4vw; }
+}
+@media (max-width: 840px) {
+  #root::before { opacity: .55; }
+  #root::after { display: none; }
 }
 
-@layer base {
-    :root {
-        /* Spiderman Color Palette */
-        --background: 0 0% 98%;      /* Light grey/white */
-        --foreground: 0 0% 0%;       /* Black */
-        
-        /* Card Colors */
-        --card: 0 0% 100%;           /* White */
-        --card-foreground: 0 0% 0%;  /* Black */
-        
-        /* Popover */
-        --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 0%;
-        
-        /* Primary - Spiderman Red */
-        --primary: 0 76% 55%;        /* Spiderman Red #E23636 */
-        --primary-foreground: 0 0% 100%;
-        
-        /* Secondary - Spiderman Blue */
-        --secondary: 222 84% 15%;    /* Dark Navy Blue #0A1A3D */
-        --secondary-foreground: 0 0% 100%;
-        
-        /* Muted - Light Grey */
-        --muted: 0 0% 96%;
-        --muted-foreground: 0 0% 20%;
-        
-        /* Accent - White (for web patterns) */
-        --accent: 0 0% 100%;         /* White */
-        --accent-foreground: 0 0% 0%;
-        
-        /* Additional Spiderman Colors */
-        --spiderman-red: 0 76% 55%;     /* Main red */
-        --spiderman-blue: 222 84% 15%;  /* Dark blue */
-        --web-white: 0 0% 100%;         /* Web pattern white */
-        
-        /* Destructive */
-        --destructive: 0 100% 50%;   /* Pure Red */
-        --destructive-foreground: 0 0% 100%;
-        
-        /* Border & Input - Always Black! */
-        --border: 0 0% 0%;           /* Black borders */
-        --input: 0 0% 100%;
-        --ring: 0 76% 55%;           /* Red focus ring */
-        
-        /* Neobrutalist Shadows - Hard offset shadows */
-        --shadow-brutal: 6px 6px 0px 0px #000000;
-        --shadow-brutal-sm: 4px 4px 0px 0px #000000;
-        --shadow-brutal-lg: 8px 8px 0px 0px #000000;
-        --shadow-brutal-hover: 8px 8px 0px 0px #000000;
-        
-        /* Transitions */
-        --transition-brutal: 0.15s ease-out;
-        
-        --radius: 0px;  /* Sharp corners! */
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: /* webpackIgnore: true */ url('/arrow.svg') 2 2, default; }
+  a, button, summary { cursor: /* webpackIgnore: true */ url('/gauntlet.svg') 13 2, pointer; }
+  @media (forced-colors: none) {
+    p, dt, dd, h1, h2, h3, li, figcaption, .drawing text, .foot span, [role="status"] {
+      cursor: /* webpackIgnore: true */ url('/text-cursor.svg') 10 14, text;
     }
+  }
 }
 
-@layer base {
-    :root {
-        --app-cursor: url('https://customer-assets.emergentagent.com/job_aesthetic-folio-7/artifacts/k9y881n0_Spider-Man--cursor--SweezyCursors..cur') 8 2;
-        --app-pointer: url('https://customer-assets.emergentagent.com/job_aesthetic-folio-7/artifacts/2toa8iyd_Spider-Man--pointer--SweezyCursors..cur') 16 16;
-    }
-
-    * {
-        @apply border-border;
-        cursor: var(--app-cursor), auto;
-    }
-    
-    body {
-        @apply bg-background text-foreground;
-    }
-    
-    /* Pointer cursor for clickable elements */
-    a, button, label, summary, [role="button"], [role="menuitem"],
-    input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"],
-    .cursor-pointer, [onclick], select, [tabindex]:not([tabindex="-1"]) {
-        cursor: var(--app-pointer), pointer !important;
-    }
-
-    input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"] {
-        cursor: text;
-    }
-    
-    h1, h2, h3, h4, h5, h6 {
-        font-family: 'Space Grotesk', sans-serif;
-        font-weight: 800;
-    }
+@supports selector(::-webkit-scrollbar) {
+  html::-webkit-scrollbar { width: 14px; }
+  html::-webkit-scrollbar-track { background: var(--paper); border-left: 2px solid var(--ink); }
+  html::-webkit-scrollbar-thumb {
+    background: repeating-linear-gradient(-45deg, var(--red) 0 8px, var(--crimson) 8px 11px);
+    border: 2px solid var(--ink);
+    min-height: 48px;
+  }
+  html::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 }
-
-/* Neobrutalism utilities - NO glassmorphism! */
-@layer utilities {
-    .brutal-card {
-        background: hsl(var(--card));
-        border: 4px solid hsl(var(--border));
-        box-shadow: var(--shadow-brutal);
-        transition: all var(--transition-brutal);
-    }
-    
-    .brutal-card:hover {
-        transform: translate(-4px, -4px);
-        box-shadow: var(--shadow-brutal-hover);
-    }
-    
-    .brutal-card-sm {
-        background: hsl(var(--card));
-        border: 3px solid hsl(var(--border));
-        box-shadow: var(--shadow-brutal-sm);
-    }
-    
-    .brutal-border {
-        border: 4px solid hsl(var(--border));
-    }
-    
-    .brutal-border-thick {
-        border: 6px solid hsl(var(--border));
-    }
-    
-    /* Text gradients - replaced with solid bold text */
-    .text-brutal-primary {
-        color: hsl(var(--primary));
-        text-shadow: 3px 3px 0px hsl(var(--border));
-    }
-    
-    .text-brutal-secondary {
-        color: hsl(var(--secondary));
-        text-shadow: 3px 3px 0px hsl(var(--border));
-    }
-    
-    .text-brutal-accent {
-        color: hsl(var(--accent));
-        text-shadow: 2px 2px 0px hsl(var(--border));
-    }
-    
-    /* Smooth scroll */
-    html {
-        scroll-behavior: smooth;
-    }
-    
-    /* Custom scrollbar - neobrutalist style */
-    ::-webkit-scrollbar {
-        width: 12px;
-    }
-    
-    ::-webkit-scrollbar-track {
-        background: hsl(var(--background));
-        border-left: 3px solid hsl(var(--border));
-    }
-    
-    ::-webkit-scrollbar-thumb {
-        background: hsl(var(--primary));
-        border: 2px solid hsl(var(--border));
-    }
-    
-    ::-webkit-scrollbar-thumb:hover {
-        background: hsl(var(--accent));
-    }
-    
-    /* Animations - simpler, snappier */
-    @keyframes bounce-brutal {
-        0%, 100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-10px);
-        }
-    }
-    
-    @keyframes slide-in {
-        from {
-            transform: translateX(-100px);
-            opacity: 0;
-        }
-        to {
-            transform: translateX(0);
-            opacity: 1;
-        }
-    }
-    
-    .animate-bounce-brutal {
-        animation: bounce-brutal 2s ease-in-out infinite;
-    }
-    
-    .animate-slide-in {
-        animation: slide-in 0.5s ease-out;
-    }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--red) var(--paper); }
 }
-
-@layer base {
-    [data-debug-wrapper="true"] {
-        display: contents !important;
-    }
-
-    [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
-    }
+@media (forced-colors: active) {
+  #root::before, #root::after, body::after { display: none; }
+  body, a, button, summary { cursor: auto; }
 }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="34" viewBox="0 0 32 34">
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path id="hand" d="M10 18V5Q10 0 15 2L16 4V13Q18 10 21 14Q24 12 26 16Q30 15 30 20L28 26 26 28V32H12V28L3 19Q1 13 7 15Z" fill="#e9222b" stroke="white" stroke-width="4"/>
+    <g stroke="#180f13" stroke-width="2">
+      <path d="M10 18V5Q10 0 15 2L16 4V13Q18 10 21 14Q24 12 26 16Q30 15 30 20L28 26 26 28V32H12V28L3 19Q1 13 7 15Z" fill="#e9222b"/>
+      <path d="M11 7H15V12H11Z M12 28H26V32H12Z" fill="#ffcf33" stroke-width="1.4"/>
+      <path d="M16 13V16M21 14V17M26 16V19" fill="none" stroke-width="1.6"/>
+      <circle cx="18.5" cy="22" r="4" fill="#c4fcff" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>

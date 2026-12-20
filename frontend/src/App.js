@@ -1,31 +1,36 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Hero from './components/Hero';
 import About from './components/About';
-import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Navigation from './components/Navigation';
-import BackgroundEffects from './components/BackgroundEffects';
 import './App.css';
 
-function App() {
+export default function App() {
+  useEffect(() => {
+    // A new tab can resolve its fragment before React has rendered the section.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return;
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      if (!cancelled) target.scrollIntoView({ behavior: 'instant' });
+    });
+    return () => { cancelled = true; };
+  }, []);
+
   return (
-    <div className="relative min-h-screen">
-      <BackgroundEffects />
+    <>
       <Navigation />
-      <main className="relative z-10">
+      <main className="wrap">
         <Hero />
         <About />
-        <Skills />
-        <Experience />
         <Projects />
+        <Experience />
         <Achievements />
-        <Contact />
       </main>
-    </div>
+      <Contact />
+    </>
   );
 }
-
-export default App;

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 164">
+  <defs><path id="star" d="M0 -17L4 -4 15 0 4 4 0 17 -4 4 -15 0 -4 -4Z"/></defs>
+  <g stroke="#180f13" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="112" cy="148" rx="76" ry="6" fill="#180f13"/>
+    <g transform="rotate(-7 112 96)">
+      <path d="M76 34H41Q37 87 94 86M149 34H183Q187 87 130 86" fill="none" stroke-width="14"/>
+      <path d="M76 34H41Q37 87 94 86M149 34H183Q187 87 130 86" fill="none" stroke="#ffc328" stroke-width="6"/>
+      <path fill="#ffb41b" d="M101 93H123L120 112 139 129H85L104 112Z"/>
+      <path fill="#ffcf37" d="M65 24H159Q156 102 112 102Q68 102 65 24Z"/>
+      <path d="M146 29L155 28Q151 99 109 99Q142 79 146 29Z" fill="#da5316" stroke="none"/>
+      <path d="M78 37Q79 58 88 72" stroke="#fff9cb" stroke-width="7" fill="none"/>
+      <rect x="59" y="13" width="106" height="14" rx="4" fill="#ffe688"/>
+      <path d="M112 35L119 50 136 52 123 64 126 81 112 73 98 81 101 64 88 52 105 50Z" fill="#ed3028" stroke-width="3"/>
+      <path d="M80 126H144L150 146H74Z" fill="#b51c22"/>
+      <path d="M88 135H136" stroke="#ffda56"/>
+    </g>
+    <g fill="white" stroke-width="2.5">
+      <use href="#star" transform="translate(23 82)"/><use href="#star" transform="translate(193 25)"/>
+      <use href="#star" transform="translate(167 101) scale(.7)"/>
+    </g>
+    <path d="M24 36L12 26M36 23L30 10M190 87L209 73M195 98L215 95"/>
+  </g>
+</svg>
