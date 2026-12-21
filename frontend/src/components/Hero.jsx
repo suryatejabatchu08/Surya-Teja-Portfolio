@@ -16,7 +16,10 @@ export default function Hero() {
           <a className="button social" href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin/></a>
         </div>
       </div>
-      <img className="armor" src="/armor.svg" width="550" height="570" alt=""/>
+      <div className="armor" aria-hidden="true">
+        <img src="/armor.svg" width="550" height="570" alt=""/>
+        <span className="reactor" />
+      </div>
     </section>
   );
 }

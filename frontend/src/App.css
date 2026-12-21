@@ -49,7 +49,28 @@ nav a:hover, .links a:hover, summary:hover { color: var(--red); }
 .actions { margin-top: clamp(16px, 3.5svh, 32px); gap: 16px; }
 .social { justify-content: center; width: 52px; padding: 0; background: white; }
 .social svg { width: 22px; height: 22px; }
-.armor { width: 100%; height: auto; max-height: 69svh; object-fit: contain; display: block; }
+.armor { position: relative; width: 100%; max-height: 69svh; }
+.armor img { width: 100%; height: auto; max-height: inherit; object-fit: contain; display: block; }
+/* The reactor is centered at (275, 342) in the 550 by 570 artwork. */
+.reactor {
+  position: absolute; left: 50%; top: 60%;
+  height: 19%; aspect-ratio: 1; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, white 0 15%, #8cffff 22%, #00dfff80 40%, transparent 70%);
+}
+.scroll-energy {
+  position: absolute; inset: auto 0 -3px; height: 3px; pointer-events: none;
+  transform: scaleX(0); transform-origin: left;
+  background: linear-gradient(90deg, var(--red) 0 76%, var(--gold) 97%, #fff2b2);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #projects article { transition: transform .2s ease-out, box-shadow .2s ease-out; }
+  #projects article:hover { transform: translateY(-4px); box-shadow: 6px 10px var(--ink); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button:active, .address button:active { transition-duration: .055s; }
+  .music-toggle, .menu { transition: transform .14s ease-out, background-color .18s; }
+  .music-toggle:active, .menu:active { transform: translateY(2px) scale(.97); transition-duration: .055s; }
+}
 section + section { border-top: 3px solid; padding: 72px 0; }
 #projects { padding: 48px 0 64px; }
 .section-title { margin-bottom: 36px; }

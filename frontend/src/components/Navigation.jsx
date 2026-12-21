@@ -75,6 +75,7 @@ export default function Navigation() {
           </a>
         </div>
       </div>
+      <div className="scroll-energy" aria-hidden="true" />
     </header>
   );
 }
