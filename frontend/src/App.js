@@ -6,9 +6,12 @@ import Projects from './components/Projects';
 import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Navigation from './components/Navigation';
+import usePortfolioMotion from './usePortfolioMotion';
 import './App.css';
 
 export default function App() {
+  usePortfolioMotion();
+
   useEffect(() => {
     // A new tab can resolve its fragment before React has rendered the section.
     const target = document.getElementById(window.location.hash.slice(1));

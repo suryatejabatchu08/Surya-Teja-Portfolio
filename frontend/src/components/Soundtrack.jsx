@@ -61,7 +61,7 @@ export default function Soundtrack({ onOpen }) {
 
   return (
     <div className="soundtrack">
-      <audio ref={audio} src="/back-in-black-riff.mp3" loop preload="metadata"
+      <audio ref={audio} src="/back-in-black-riff.mp3?v=2" loop preload="auto"
         onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
         onError={() => { setPlaying(false); setError(true); }} />
       <button className="music-toggle" aria-label={label} title={label}
